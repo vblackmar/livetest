@@ -10413,8 +10413,8 @@ Process.prototype.doPopUp = function (title, content, okButtonName) {
 	txt = new TextMorph(content);
     this.popUpContentE.addBody(
 			txt,
-            this.JSPrompter.fontSize,
-            this.JSPrompter.fontStyle,
+            this.popUpContentE.fontSize,
+            this.popUpContentE.fontStyle,
             true,
             false,
             'center',
