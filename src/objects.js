@@ -4268,7 +4268,7 @@ SpriteMorph.prototype.blockTemplates = function (
             blocks.push(block('doDeleteAttr'));
         }
 
-        blocks.push('=');
+    } else if (category === 'lists') {
         blocks.push(block('reportNewList'));
         blocks.push(block('reportNumbers'));
         blocks.push('-');
@@ -12115,7 +12115,8 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('doShowVar'));
         blocks.push(block('doHideVar'));
         blocks.push(block('doDeclareVariables'));
-        blocks.push('=');
+	}
+	if (category === 'lists') {
         blocks.push(block('reportNewList'));
         blocks.push(block('reportNumbers'));
         blocks.push('-');
@@ -12167,7 +12168,8 @@ StageMorph.prototype.blockTemplates = function (
             blocks.push('-');
             blocks.push(block('doShowTable'));
         }
-    } else if (category === 'livetest') {
+    }
+	if (category === 'livetest') {
 		blocks.push(block('dualBlock'));
 	}
 
