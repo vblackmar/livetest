@@ -10400,6 +10400,11 @@ Process.prototype.reportDigitalReading = function (pin, booleanValue) {
     );
 };
 
+Process.prototype.dualBlock = function () {
+	alert("Dual block works!");
+    return "This block also works as a reporter!";
+};
+
 // Context /////////////////////////////////////////////////////////////
 
 /*
