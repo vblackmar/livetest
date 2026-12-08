@@ -9,7 +9,7 @@
     written by Jens Mönig
     jens@moenig.org
 
-    Copyright (C) 2026 by Jens Mönig
+    Copyright (C) 2025 by Jens Mönig
 
     This file is part of Snap!.
 
@@ -44,7 +44,6 @@
             ScriptsMorph
             SyntaxElementMorph
                 ArgMorph
-                    ADT_SlotMorph
                     ArgLabelMorph
                     BooleanSlotMorph
                     ColorSlotMorph
@@ -101,7 +100,6 @@
         ArrowMorph
         TextSlotMorph
         ColorSlotMorph
-        ADT_SlotMorph
         TemplateSlotMorph
         BlockHighlightMorph
         MultiArgMorph
@@ -158,13 +156,13 @@ Costume, IDE_Morph, BlockDialogMorph, BlockEditorMorph, localize, CLEAR, Point,
 isSnapObject, PushButtonMorph, SpriteIconMorph, Process, AlignmentMorph, List,
 ToggleButtonMorph, DialMorph, SnapExtensions, CostumeIconMorph, SoundIconMorph,
 SVG_Costume, embedMetadataPNG, ThreadManager, snapEquals, InputList, BLACK,
-CustomHatBlockMorph, GrayPaletteMorph, ZOOM*/
+CustomHatBlockMorph, ZOOM*/
 
 /*jshint esversion: 11*/
 
 // Global stuff ////////////////////////////////////////////////////////
 
-modules.blocks = '2026-November-26';
+modules.blocks = '2025-December-12';
 
 var SyntaxElementMorph;
 var BlockMorph;
@@ -314,7 +312,7 @@ SyntaxElementMorph.prototype.labelParts = {
 
         type: 'input'
         tags: 'numeric numstring alphanum read-only unevaluated landscape
-               static basic big'
+               static'
         menu: dictionary or selector
         react: selector
         value: string, number or Array for localized strings / constants
@@ -326,29 +324,13 @@ SyntaxElementMorph.prototype.labelParts = {
         type: 'input',
         tags: 'numeric'
     },
-    '%basic': {
-        type: 'input',
-        tags: 'basic'
-    },
-    '%basic#': {
-        type: 'input',
-        tags: 'numeric basic'
-    },
-    '%nUE': {
-        type: 'input',
-        tags: 'numeric unevaluated'
-    },
     '%ns': {
         type: 'input',
         tags: 'numstring'
     },
     '%txt': {
         type: 'input',
-        tags: 'textual'
-    },
-    '%emoji': {
-        type: 'input',
-        tags: 'textual big'
+        tags: 'landscape'
     },
     '%anyUE': {
         type: 'input',
@@ -586,13 +568,11 @@ SyntaxElementMorph.prototype.labelParts = {
         tags: 'read-only',
         menu: 'objectsMenu'
     },
-    /* // currently unused - drawing on the stage draws on the pen trails layer
     '%srf': {
         type: 'input',
         tags: 'read-only',
         menu: 'surfacesMenu'
     },
-    */
     '%self': {
         type: 'input',
         tags: 'read-only',
@@ -661,8 +641,7 @@ SyntaxElementMorph.prototype.labelParts = {
             continuation: ['continuation'],
             '~' : null,
             inputs : ['inputs'],
-            object : ['object'],
-            process : ['process']
+            object : ['object']
         }
     },
     '%snd': {
@@ -710,8 +689,7 @@ SyntaxElementMorph.prototype.labelParts = {
         tags: 'read-only static',
         menu: {
             menu : ['menu'],
-            edited : ['edited'],
-            expand : ['expand']
+            edited : ['edited']
         }
     },
     '%att': {
@@ -862,8 +840,7 @@ SyntaxElementMorph.prototype.labelParts = {
     },
     '%typ': {
         type: 'input',
-        tags: 'textual',
-        // tags: 'read-only static',
+        tags: 'read-only static',
         menu: 'typesMenu'
     },
     '%mapValue': {
@@ -890,36 +867,6 @@ SyntaxElementMorph.prototype.labelParts = {
         type: 'input',
         tags: 'read-only',
         menu: 'shadowedVariablesMenu'
-    },
-    '%procAttribs': {
-        type: 'input',
-        tags: 'read-only static',
-        menu: {
-            'script' : ['script'],
-            'block' : ['block'],
-            'result' : ['result'],
-            'object' : ['object']
-        }
-    },
-    '%procStates': {
-        type: 'input',
-        tags: 'read-only static',
-        menu: {
-            'running' : ['running'],
-            'paused' : ['paused'],
-            'error' : ['error'],
-            'terminated' : ['terminated']
-        }
-    },
-    '%procActions': {
-        type: 'input',
-        tags: 'read-only static',
-        menu: {
-            'pause' : ['pause'],
-            'step' : ['step'],
-            'resume' : ['resume'],
-            'stop' : ['stop']
-        }
     },
 
     // code mapping
@@ -983,11 +930,9 @@ SyntaxElementMorph.prototype.labelParts = {
             'global?': ['global?'],
             'expression': ['expression'],
             'type': ['type'],
-            'answer': ['answer'],
             'scope': ['scope'],
             'selector': ['selector'],
             'slots': ['slots'],
-            'strict': ['strict'],
             '~' : null,
             'defaults': ['defaults'],
             'menus' : ['menus'],
@@ -1013,11 +958,9 @@ SyntaxElementMorph.prototype.labelParts = {
             'comment': ['comment'],
             'category': ['category'],
             'type': ['type'],
-            'answer': ['answer'],
             'scope': ['scope'],
             'selector': ['selector'],
             'slots': ['slots'],
-            'strict': ['strict'],
             '~' : null,
             'defaults': ['defaults'],
             'menus' : ['menus'],
@@ -1036,7 +979,7 @@ SyntaxElementMorph.prototype.labelParts = {
 
     /*
         type: 'text entry'
-        tags: 'monospace basic'
+        tags: 'monospace'
     */
     '%mlt': {
         type: 'text entry',
@@ -1044,10 +987,6 @@ SyntaxElementMorph.prototype.labelParts = {
     '%code': {
         type: 'text entry',
         tags: 'monospace'
-    },
-    '%basic$': {
-        type: 'text entry',
-        tags: 'basic'
     },
 
     /*
@@ -1078,10 +1017,6 @@ SyntaxElementMorph.prototype.labelParts = {
         type: 'slot',
         kind: 'list'
     },
-    '%p': {
-        type: 'slot',
-        kind: 'process'
-    },
 
     /*
         type: 'symbol'
@@ -1103,11 +1038,6 @@ SyntaxElementMorph.prototype.labelParts = {
     '$pipette': {
         type: 'symbol',
         name: 'pipette',
-        tags: 'protected'
-    },
-    '$gearBig': {
-        type: 'symbol',
-        name: 'gearBig',
         tags: 'protected'
     },
     '$clockwise': {
@@ -1134,10 +1064,6 @@ SyntaxElementMorph.prototype.labelParts = {
     '$list': {
         type: 'symbol',
         name: 'list'
-    },
-    '$process': {
-        type: 'symbol',
-        name: 'gearBig'
     },
     '$pause': {
         type: 'symbol',
@@ -1247,17 +1173,10 @@ SyntaxElementMorph.prototype.labelParts = {
         type: 'template',
         label: '\xa0' // non-breaking space, appears blank
     },
-    '%parameter': {
-        type: 'template',
-        label: '\xa0' // non-breaking space, appears blank
-    },
 
     // other single types
     '%clr': {
         type: 'color'
-    },
-    '%adt': {
-        type: 'adt'
     },
     '%br': {
         type: 'break'
@@ -1352,7 +1271,7 @@ SyntaxElementMorph.prototype.labelParts = {
     },
     '%words': {
         type: 'multi',
-        slots: '%txt', // '%s'
+        slots: '%s',
         defaults: 2
     },
     '%lists': {
@@ -1542,12 +1461,6 @@ SyntaxElementMorph.prototype.debugCachedInputs = function () {
     }
 };
 
-SyntaxElementMorph.prototype.allBlocks = function () {
-    // answer blocks of all children
-    return this.allChildren().slice(0).reverse().filter(child =>
-        child instanceof BlockMorph);
-};
-
 SyntaxElementMorph.prototype.allInputs = function () {
     // answer arguments and nested reporters of all children
     return this.allChildren().slice(0).reverse().filter(child =>
@@ -1555,15 +1468,6 @@ SyntaxElementMorph.prototype.allInputs = function () {
             (child instanceof ReporterBlockMorph &&
                 child !== this)
     );
-};
-
-SyntaxElementMorph.prototype.allBlockInputs = function () {
-    var all = [];
-    this.inputs().forEach(m => {
-        all.push(m);
-        all = all.concat(m.allInputs());
-    });
-    return all;
 };
 
 SyntaxElementMorph.prototype.allEmptySlots = function () {
@@ -1671,7 +1575,7 @@ SyntaxElementMorph.prototype.replaceInput = function (oldArg, newArg) {
 SyntaxElementMorph.prototype.revertToDefaultInput = function (arg, noValues) {
     var deflt = this.revertToEmptyInput(arg),
         inp = this.inputs().indexOf(deflt),
-        def, rcvr;
+        def;
     if (noValues || inp < 0) {
         return deflt;
     }
@@ -1682,31 +1586,12 @@ SyntaxElementMorph.prototype.revertToDefaultInput = function (arg, noValues) {
             if (!noValues &&
                 (deflt instanceof InputSlotMorph ||
                 deflt instanceof BooleanSlotMorph ||
-                deflt instanceof ADT_SlotMorph ||
                 deflt instanceof ColorSlotMorph)
             ) {
                 deflt.setContents(
                     def.defaultValueOfInputIdx(inp)
                 );
             }
-        }
-    } else if (this instanceof MultiArgMorph && this.parent.isCustomBlock) {
-        if (this.parent.isGlobal) {
-            def = this.parent.definition;
-        } else {
-            rcvr = this.parent.scriptTarget(true);
-            if (rcvr) {
-                def = rcvr.getMethod(this.parent.blockSpec);
-            }
-        }
-        // if (def && deflt instanceof InputSlotMorph && !deflt.isUnevaluated) {
-        if (def && deflt instanceof InputSlotMorph && !deflt.isUnevaluated) {
-            deflt.setChoices.apply(
-                deflt,
-                def.inputOptionsOfIdx(this.parent.inputs().indexOf(this))
-            );
-        } else if (deflt instanceof ADT_SlotMorph) {
-            deflt.setContents(this.defaultValue);
         }
     }
     if (deflt instanceof MultiArgMorph && !inp) {
@@ -1750,9 +1635,7 @@ SyntaxElementMorph.prototype.revertToEmptyInput = function (arg) {
                         deflt.isStatic = def.isIrreplaceableInputIdx(inp);
                         deflt.canBeEmpty = !deflt.isStatic;
                     }
-                    if (deflt instanceof InputSlotMorph ||
-                        deflt instanceof MultiArgMorph
-                    ) {
+                    if (deflt instanceof InputSlotMorph) {
                         deflt.setChoices.apply(
                             deflt,
                             def.inputOptionsOfIdx(inp)
@@ -1770,26 +1653,6 @@ SyntaxElementMorph.prototype.revertToEmptyInput = function (arg) {
             }
         } else if (this instanceof MultiArgMorph) {
             deflt = this.labelPart(this.slotSpecFor(inp));
-            if (this.parent?.isCustomBlock) {
-                if (this.parent.isGlobal) {
-                    def = this.parent.definition;
-                } else {
-                    rcvr = this.parent.scriptTarget(true);
-                    if (rcvr) {
-                        def = rcvr.getMethod(this.parent.blockSpec);
-                    }
-                }
-                if (def && deflt instanceof InputSlotMorph &&
-                    !deflt.isUnevaluated
-                ) {
-                    deflt.setChoices.apply(
-                        deflt,
-                        def.inputOptionsOfIdx(
-                            this.parent.inputs().indexOf(this)
-                        )
-                    );
-                }
-            }
         } else if (this instanceof ReporterSlotMorph) {
             deflt = this.emptySlot();
         }
@@ -1989,19 +1852,15 @@ SyntaxElementMorph.prototype.setLabelColor = function (
     shadowOffset
 ) {
     this.children.forEach(morph => {
-        // if (morph instanceof StringMorph && !morph.isProtectedLabel) {
-        if (morph instanceof InputSlotTextMorph ||
-            (morph instanceof StringMorph && !morph.isProtectedLabel)
-        ) {
+        if (morph instanceof StringMorph && !morph.isProtectedLabel) {
             morph.shadowOffset = shadowOffset || morph.shadowOffset;
             morph.shadowColor = shadowColor || morph.shadowColor;
             morph.setColor(textColor);
         } else if (morph instanceof MultiArgMorph
                 || morph instanceof ArgLabelMorph
-                || morph instanceof ADT_SlotMorph
                 || (morph instanceof SymbolMorph && !morph.isProtectedLabel)
-                || (morph instanceof InputSlotMorph && morph.isReadOnly)
-        ) {
+                || (morph instanceof InputSlotMorph
+                    && morph.isReadOnly)) {
             morph.setLabelColor(textColor, shadowColor, shadowOffset);
         } else if (morph.isLoop) { // C-shaped slot with loop arrow symbol
             morph.loop().setLabelColor(textColor, shadowColor, shadowOffset);
@@ -2054,7 +1913,7 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
     if (((info && Object.hasOwn(info, 'type')) ||
         (spec[0] === '%' && spec.length > 1)) &&
         (this.selector !== 'reportGetVar' ||
-            (['$turtleOutline', '$pipette', '$gearBig'].includes(spec) &&
+            (['$turtleOutline', '$pipette'].includes(spec) &&
                 this.isObjInputFragment()
             )
         )
@@ -2127,7 +1986,7 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
                 part = new RingReporterSlotMorph();
                 break;
             case 'predicate':
-                part = new RingReporterSlotMorph(true);
+                part = new RingReporterSlotMorph('predicate');
                 break;
             default:
                 throw new Error('unknown ring kind: "' + info.kind + '"');
@@ -2138,9 +1997,6 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
             break;
         case 'color':
             part = new ColorSlotMorph();
-            break;
-        case 'adt':
-            part = new ADT_SlotMorph();
             break;
         case 'break':
             part = new Morph();
@@ -2183,7 +2039,7 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
 
         // apply the tags
         // ---------------
-        // input: numeric, textual, numstring, alphanum, read-only, unevaluated,
+        // input: numeric, numstring, alphanum, read-only, unevaluated,
         //        landscape, static
         // text entry: monospace
         // boolean: unevaluated, static
@@ -2204,15 +2060,6 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
                     switch (tag) {
                     case 'numeric':
                         part.isNumeric = true;
-                        break;
-                    case 'textual':
-                        part.isTextual = true;
-                        break;
-                    case 'big':
-                        part.fontSizeFactor = 1.5;
-                        cnts = part.contents();
-                        cnts.fontSize *= 1.5;
-                        cnts.fixLayout();
                         break;
                     case 'alphanum':
                         part.isNumeric = true;
@@ -2236,9 +2083,6 @@ SyntaxElementMorph.prototype.labelPart = function (spec) {
                         break;
                     case 'static':
                         part.isStatic = true;
-                        break;
-                    case 'basic':
-                        part.isBasic = true;
                         break;
                     case 'landscape':
                         part.minWidth = part.height() * 1.7;
@@ -2336,7 +2180,7 @@ SyntaxElementMorph.prototype.isObjInputFragment = function () {
     // private - for displaying a symbol in a variable block template
     return (this.selector === 'reportGetVar') &&
         (this.getSlotSpec() === '%t') &&
-        (['%obj', '%p', '%clr'].includes(this.parent.fragment.type));
+        (['%obj', '%clr'].includes(this.parent.fragment.type));
 };
 
 // SyntaxElementMorph layout:
@@ -2445,7 +2289,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
         x = this.left() + ico + this.edge + this.labelPadding;
         if (this instanceof RingMorph) {
             x = this.left() + space; //this.labelPadding;
-        } else if (this.isPredicate) {
+        } else if (this.shape == "predicate" || this.shape == "object") {
             x = this.left() + ico + this.rounding;
         } else if (this instanceof MultiArgMorph ||
             this instanceof ArgLabelMorph
@@ -2460,7 +2304,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
             }
             if (part instanceof CSlotMorph) {
                 x -= this.labelPadding;
-                if (this.isPredicate) {
+                if (this.shape == "predicate" || this.shape == "object") {
                     x = this.left() + ico + this.rounding;
                 }
                 part.setColor(this.color);
@@ -2469,7 +2313,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
             } else if (part instanceof MultiArgMorph &&
                     (part.slotSpec.includes('%cs'))
             ) {
-                if (this.isPredicate) {
+                if (this.shape == "predicate" || this.shape == "object") {
                     x += this.corner;
                 }
                 part.setPosition(new Point(x, y));
@@ -2530,7 +2374,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
                 }
             }
         }
-        if (this instanceof ReporterBlockMorph && !this.isPredicate) {
+        if (this instanceof ReporterBlockMorph && this.shape != "predicate") {
             bottomCorrection = Math.max(
                 this.bottomPadding,
                 this.rounding - this.bottomPadding
@@ -2548,7 +2392,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
     }
 
     // determine my width:
-    if (this.isPredicate) {
+    if (this.shape == "predicate" || this.shape == "object") {
         blockWidth = Math.max(
             blockWidth,
             maxX - this.left() + this.rounding
@@ -2591,7 +2435,7 @@ SyntaxElementMorph.prototype.fixLayout = function () {
         if (part instanceof CSlotMorph ||
             (part.slotSpec && part.slotSpec.includes('%cs'))
         ) {
-            if (this.isPredicate) {
+            if (this.shape == "predicate" || this.shape == "object") {
                 part.bounds.setWidth(
                     blockWidth -
                         ico -
@@ -2681,23 +2525,17 @@ SyntaxElementMorph.prototype.isEmptySlot = function () {
 
 // SyntaxElementMorph speech bubble feedback:
 
-SyntaxElementMorph.prototype.showBubble = function (
-    value,
-    exportPic,
-    target,
-    clickable
-) {
+SyntaxElementMorph.prototype.showBubble = function (value, exportPic, target) {
     var bubble,
         txt,
         img,
         morphToShow,
-        isClickable = (clickable === false) ? false : true,
+        isClickable = true,
         ide = this.parentThatIsA(IDE_Morph) || target.parentThatIsA(IDE_Morph),
         anchor = this,
         pos = this.rightCenter().add(new Point(2, 0)),
         sf = this.parentThatIsA(ScrollFrameMorph),
         wrrld = this.world() || target.world(),
-        frame,
         maxHeight,
         scroller;
 
@@ -2718,75 +2556,13 @@ SyntaxElementMorph.prototype.showBubble = function (
         morphToShow.update(true);
         morphToShow.step = value.update;
         morphToShow.isDraggable = false;
-        frame = this.parentThatIsA(ScrollFrameMorph);
-        if (frame) {
-            morphToShow.expand(frame.extent());
-        }
+        morphToShow.expand(this.parentThatIsA(ScrollFrameMorph).extent());
+        isClickable = true;
     } else if (value instanceof TableFrameMorph) {
         morphToShow = value;
         morphToShow.isDraggable = false;
         morphToShow.expand(this.parentThatIsA(ScrollFrameMorph).extent());
-    } else if (value instanceof Process) {
-        morphToShow = new Morph();
-        morphToShow.color = new Color(255, 255, 255, 0);
-        morphToShow.setExtent(new Point(30, 30));
-        morphToShow.version = null;
-        morphToShow.readout = null;
-        morphToShow.step = function () {
-            if (this.version !== value.version) {
-                if (this.readout instanceof Morph) {
-                    this.removeChild(this.readout);
-                }
-                if (value.isPaused) {
-                    this.readout = new SymbolMorph('gearsApartAnimated', 30);
-                } else if (value.isRunning()) {
-                    this.readout = new SymbolMorph('gearsAnimated', 30);
-                } else if (value.errorFlag) {
-                    this.readout = new SymbolMorph(
-                        'gearsAnimatedBroken',
-                        30,
-                        new Color(173, 15, 0)
-                    );
-                } else {
-                    this.readout = new SymbolMorph('gearsApart', 30);
-                }
-                this.readout.setCenter(this.center());
-                this.add(this.readout);
-                this.version = value.version;
-                this.changed();
-            }
-        };
-
-        // support directly interacting with processes:
-        morphToShow.userMenu = function () {
-            var menu = new MenuMorph(this),
-                size = MorphicPreferences.menuFontSize;
-
-            if (ide.isAppMode) {return; }
-            if (value.isPaused) {
-                menu.addPair(
-                    [new SymbolMorph('stepForward', size), localize('step')],
-                    () => value.step()
-                );
-                menu.addPair(
-                    [new SymbolMorph('pointRight', size), localize('resume')],
-                    () => value.resume()
-                );
-            } else if (value.isRunning()) {
-                menu.addPair(
-                    [new SymbolMorph('pause', size), localize('pause')],
-                    () => value.pause()
-                );
-            } else if (!value.errorFlag) {
-                return;
-            }
-            menu.addPair(
-                [new SymbolMorph('square', size), localize('stop')],
-                () => value.stop()
-            );
-            return menu;
-        };
-
+        isClickable = true;
     } else if (value instanceof Morph) {
         if (isSnapObject(value)) {
             img = value.thumbnail(new Point(40, 40));
@@ -2804,8 +2580,6 @@ SyntaxElementMorph.prototype.showBubble = function (
                     this.changed();
                 }
             };
-        } else if (value.isCustomSwatch) {
-            morphToShow = value;
         } else {
             img = value.fullImage();
             morphToShow = new Morph();
@@ -3056,34 +2830,6 @@ SyntaxElementMorph.prototype.showBubble = function (
     } else if (sf) {
         bubble.keepWithin(sf);
     }
-
-    // let the bubble follow the anchor (e.g. when scrolling the scripts pane)
-    // but keep it within its context area and prevent it from disappearing
-    // out of view
-
-    bubble.step = () => {
-        var pos, area;
-
-        if (wrrld.hand.inputTarget instanceof HandleMorph) {
-            // pause while resizing
-            return;
-        }
-
-        if (ide && (ide.currentSprite !== target)) {
-            pos = anchor.center();
-        } else {
-            pos = anchor.rightCenter().subtract(new Point(-2, bubble.height()));
-        }
-
-        if (anchor instanceof SpriteIconMorph) {
-            area = ide.corral;
-        } else {
-            area = (sf ? sf : wrrld);
-        }
-
-        bubble.setPosition(pos);
-        bubble.keepWithin(area);
-    };
 };
 
 SyntaxElementMorph.prototype.exportPictureWithResult = function (aBubble) {
@@ -3320,7 +3066,6 @@ BlockSymbolMorph.prototype.getShadowRenderColor =
     %var    - chameleon colored rectangular drop-down for variable names
     %shd    - Chameleon colored rectuangular drop-down for shadowed var names
     %b      - chameleon colored hexagonal slot (for predicates)
-    %p      - process icon representing a large gear
     %bool   - chameleon colored hexagonal slot (for predicates), static
     %l      - list icon
     %c      - C-shaped command slot, special form for primitives
@@ -3330,11 +3075,9 @@ BlockSymbolMorph.prototype.getShadowRenderColor =
     %cl     - C-shaped, auto-reifying, rejects reporters
     %cla    - C-shaped with loop arrows, auto-reifying, rejects reporters
     %clr    - interactive color slot
-    %adt    - chameleon colored oval slot displaying a typestring
     %t      - inline variable reporter template
     %anyUE  - white rectangular type-in slot, unevaluated if replaced
     %boolUE - chameleon colored hexagonal slot, unevaluated if replaced
-    %nUE    - white oval numerical slot, unevaluated if replaced
     %f      - round function slot, unevaluated if replaced,
     %r      - round reporter slot
     %p      - hexagonal predicate slot
@@ -3386,6 +3129,7 @@ BlockMorph.uber = SyntaxElementMorph.prototype;
 
 BlockMorph.prototype.isCachingInputs = true;
 BlockMorph.prototype.zebraContrast = 40; // alternating color brightness
+BlockMorph.prototype.disableBlockHints = false;
 
 // BlockMorph sound feedback:
 
@@ -3411,8 +3155,8 @@ BlockMorph.prototype.init = function () {
     this.selector = null; // name of method to be triggered
     this.blockSpec = ''; // formal description of label and arguments
     this.comment = null; // optional "sticky" comment morph
-    this.enforceTypes = false;
-    this.isLockedUp = false;
+    this.hint = null; // optional "hint", shown on hover
+    this.hintBubble = null; // copy of the SpeechBubbleMorph for hover help
 
     // not to be persisted:
     this.instantiationSpec = null; // spec to set upon fullCopy() of template
@@ -3538,9 +3282,7 @@ BlockMorph.prototype.setSpec = function (spec, definition) {
             this.add(this.placeHolder());
         }
         if (this.isCustomBlock) {
-            if (part instanceof InputSlotMorph ||
-                part instanceof MultiArgMorph
-            ) {
+            if (part instanceof InputSlotMorph) {
                 part.setChoices.apply(
                     part,
                     (definition || this.definition).inputOptionsOfIdx(inputIdx)
@@ -3711,16 +3453,6 @@ BlockMorph.prototype.userMenu = function () {
         );
     }
 
-    if (this.isLockedUp) {
-        menu.addItem(
-            'unlock',
-            () => {
-                this.isDraggable = true;
-                this.isLockedUp = false;
-            }
-        );
-        return menu;
-    }
     menu.addItem(
         "help...",
         'showHelp'
@@ -4162,15 +3894,6 @@ BlockMorph.prototype.userMenu = function () {
             menu.addItem("ringify", 'ringify');
         }
     }
-    if (this instanceof HatBlockMorph && this.parent instanceof ScriptsMorph) {
-        menu.addItem(
-            'lock',
-            () => {
-                this.isDraggable = false;
-                this.isLockedUp = true;
-            }
-        );
-    }
     if (StageMorph.prototype.enableCodeMapping) {
         menu.addLine();
         menu.addItem(
@@ -4336,7 +4059,7 @@ BlockMorph.prototype.isChangeableTo = function (type) {
 BlockMorph.prototype.type = function () {
     // private
     return this instanceof CommandBlockMorph ? 'command'
-        : (this.isPredicate ? 'predicate' : 'reporter');
+        : (this.shape == "predicate" ? 'predicate' : 'reporter');
 };
 
 BlockMorph.prototype.isUnattached = function () {
@@ -5769,7 +5492,7 @@ BlockMorph.prototype.drawMethodIcon = function (ctx) {
     if (this instanceof HatBlockMorph) {
         y = (this.height() - this.hatHeight + h) / 2;
     }
-    if (this.isPredicate) {
+    if (this.shape == "predicate") {
         x = this.rounding;
     }
     ctx.fillStyle = isNormal ? this.cachedClrBright : this.cachedClrDark;
@@ -6687,6 +6410,32 @@ BlockMorph.prototype.editPrimitive = function () {
     editor.popUp();
     editor.changed();
 };
+
+// BlockMorph hint:
+
+BlockMorph.prototype.popUpbubbleHelp = function (contents) {
+    this.hintBubble = new SpeechBubbleMorph(
+        localize(contents),
+        null,
+        null,
+        1
+    );
+    
+    this.hintBubble.popUp(this.world(), this.rightCenter().add(new Point(-8, 0)));
+};
+
+BlockMorph.prototype.mouseEnter = function() {
+    if (this.hint && !BlockMorph.prototype.disableBlockHints) {
+        this.popUpbubbleHelp(this.hint);
+    }
+}
+
+BlockMorph.prototype.mouseLeave = function() {
+    if (this.hintBubble) {
+        this.hintBubble.destroy();
+        this.hintBubble = null;
+    }
+}
  
 // CommandBlockMorph ///////////////////////////////////////////////////
 
@@ -6792,7 +6541,7 @@ CommandBlockMorph.prototype.bottomAttachPoint = function () {
 };
 
 CommandBlockMorph.prototype.wrapAttachPoint = function () {
-    var cslot = detect( // could be a method making use of caching...
+    var cslot = detect( // could be a method making uses of caching...
         this.inputs(), // ... although these already are cached
         each => each instanceof CSlotMorph
     );
@@ -6980,17 +6729,11 @@ CommandBlockMorph.prototype.snap = function (hand) {
             }
         }
     } else if (target.loc === 'top') {
-        if (target.type === 'slot') {
-            this.removeHighlight();
-            scripts.lastNextBlock = target.element.nestedBlock();
-            target.element.nestedBlock(this);
-        } else {
-            target.element.removeHighlight();
-            offsetY = this.bottomBlock().bottom() - this.bottom();
-            this.setBottom(target.element.top() + this.corner - offsetY);
-            this.setLeft(target.element.left());
-            this.bottomBlock().nextBlock(target.element);
-        }
+        target.element.removeHighlight();
+        offsetY = this.bottomBlock().bottom() - this.bottom();
+        this.setBottom(target.element.top() + this.corner - offsetY);
+        this.setLeft(target.element.left());
+        this.bottomBlock().nextBlock(target.element);
     } else if (target.loc === 'wrap') {
         cslot = detect( // this should be a method making use of caching
             this.inputs(), // these are already cached, so maybe it's okay
@@ -7845,14 +7588,13 @@ ReporterBlockMorph.uber = BlockMorph.prototype;
 
 // ReporterBlockMorph instance creation:
 
-function ReporterBlockMorph(isPredicate) {
-    this.init(isPredicate);
+function ReporterBlockMorph(shape) {
+    this.init(shape);
 }
 
-ReporterBlockMorph.prototype.init = function (isPredicate) {
+ReporterBlockMorph.prototype.init = function (shape) {
     ReporterBlockMorph.uber.init.call(this);
-    this.isPredicate = isPredicate || false;
-    this.reports = isPredicate ? 'Boolean' : 'any'; // optional return type
+    this.shape = shape || 'reporter';
 
     this.bounds.setExtent(new Point(50, 22).multiplyBy(this.scale));
     this.fixLayout();
@@ -7962,7 +7704,6 @@ ReporterBlockMorph.prototype.isUnevaluated = function () {
     var spec = this.getSlotSpec();
     return spec === '%anyUE' ||
         spec === '%boolUE' ||
-        spec === '%nUE' ||
         spec === '%f';
 };
 
@@ -8035,9 +7776,6 @@ ReporterBlockMorph.prototype.mouseClickLeft = function (pos) {
         } else if (this.parent.parent.elementSpec === '%blockVars') {
             label = "Block variable name";
         } else {
-            if (this.parent?.parentThatIsA(BlockMorph)?.isCustomBlock) {
-                return this.parent.dynamicMenu();
-            }
             label = "Script variable name";
         }
         new DialogBoxMorph(
@@ -8097,12 +7835,21 @@ ReporterBlockMorph.prototype.userDestroy = function () {
 // ReporterBlockMorph drawing:
 
 ReporterBlockMorph.prototype.outlinePath = function (ctx, inset) {
-    if (this.isPredicate) {
+    switch (this.shape) {
+    case "predicate":
         this.outlinePathDiamond(ctx, inset);
-    } else {
+        break;
+    case "color":
+        this.outlinePathRectangle(ctx, inset);
+        break;
+    case "object":
+        this.outlinePathObject(ctx, inset);
+        break;
+    default:
         this.outlinePathOval(ctx, inset);
+        break;
     }
-};
+}
 
 ReporterBlockMorph.prototype.outlinePathOval = function (ctx, inset) {
     // draw the 'flat' shape
@@ -8160,6 +7907,24 @@ ReporterBlockMorph.prototype.outlinePathOval = function (ctx, inset) {
     ctx.lineTo(r - radius, r); // close the path so we can clip it for rings
 };
 
+ReporterBlockMorph.prototype.outlinePathRectangle = function (ctx, inset) {
+    // draw the 'flat' shape
+    var h = this.height(),
+        w = this.width(),
+        pos = this.position();
+
+    ctx.lineTo(w, 0);
+    ctx.lineTo(w, h);
+
+    // C-Slots
+    this.cSlots().forEach(slot => {
+        slot.outlinePath(ctx, inset, slot.position().subtract(pos));
+    });
+
+    ctx.lineTo(0, h);
+    ctx.lineTo(0, 0);
+};
+
 ReporterBlockMorph.prototype.outlinePathDiamond = function (ctx, inset) {
     // draw the 'flat' shape:
     var w = this.width(),
@@ -8186,11 +7951,46 @@ ReporterBlockMorph.prototype.outlinePathDiamond = function (ctx, inset) {
     ctx.lineTo(r, h - inset);
 };
 
-ReporterBlockMorph.prototype.drawEdges = function (ctx) {
-    if (this.isPredicate) {
-        this.drawEdgesDiamond(ctx);
+ReporterBlockMorph.prototype.outlinePathObject = function (ctx, inset) {
+    // draw the 'flat' shape:
+    var w = this.width(),
+        h = this.height(),
+        h2 = Math.floor(h / 2),
+        r = this.rounding,
+        right = w - r,
+        pos = this.position(),
+        cslots = this.cSlots();
+
+    ctx.moveTo(inset+r, h2);
+    ctx.lineTo(inset, inset);
+    ctx.lineTo(right - inset, inset);
+
+    if (cslots.length) {
+        this.cSlots().forEach(slot => {
+            slot.outlinePath(ctx, inset, slot.position().subtract(pos));
+        });
     } else {
+        ctx.lineTo(w - inset, h2);
+    }
+
+    ctx.lineTo(right - inset, h - inset);
+    ctx.lineTo(inset, h - inset);
+};
+
+ReporterBlockMorph.prototype.drawEdges = function (ctx) {
+    switch (this.shape) {
+    case "predicate":
+        this.drawEdgesDiamond(ctx);
+        break;
+    case "color":
+        this.drawEdgesRectangle(ctx);
+        break;
+    case "object":
+        this.drawEdgesObject(ctx);
+        break;
+    default:
         this.drawEdgesOval(ctx);
+        break;
     }
 };
 
@@ -8369,6 +8169,174 @@ ReporterBlockMorph.prototype.drawEdgesOval = function (ctx) {
     ctx.stroke();
 };
 
+ReporterBlockMorph.prototype.drawEdgesRectangle = function (ctx) {
+    // add 3D-Effect
+    var h = this.height(),
+        w = this.width(),
+        shift = this.edge / 2,
+        y,
+        top = this.top(),
+        cslots = this.cSlots(),
+        gradient;
+
+    ctx.lineWidth = this.edge;
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(w, 0);
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.lineTo(0, 0);
+    ctx.stroke();
+
+    // // half-tone edges
+    // // bottem left corner
+    // gradient = ctx.createRadialGradient(
+    //     r,
+    //     h - r,
+    //     r - this.edge,
+    //     r,
+    //     h - r,
+    //     r + this.edge
+    // );
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrBright);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.moveTo(0, 0);
+    // ctx.lineTo(w, 0);
+    // ctx.stroke();
+
+    // // top right corner
+    // gradient = ctx.createRadialGradient(
+    //     w - r,
+    //     r,
+    //     r - this.edge,
+    //     w - r,
+    //     r,
+    //     r + this.edge
+    // );
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrDark);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.moveTo(w, 0);
+    // ctx.lineTo(w, h);
+    // ctx.stroke();
+
+    // // normal gradient edges
+
+    // // top edge: straight line
+    // gradient = ctx.createLinearGradient(
+    //     0,
+    //     0,
+    //     0,
+    //     this.edge
+    // );
+    // gradient.addColorStop(0, this.cachedClrBright);
+    // gradient.addColorStop(1, this.cachedClr);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.moveTo(r - shift, shift);
+    // ctx.lineTo(w - r + shift, shift);
+    // ctx.stroke();
+
+    // // top edge: left corner
+    // gradient = ctx.createRadialGradient(
+    //     r,
+    //     r,
+    //     r - this.edge,
+    //     r,
+    //     r,
+    //     r
+    // );
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrBright);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.arc(
+    //     r,
+    //     r,
+    //     r - shift,
+    //     radians(180),
+    //     radians(270),
+    //     false
+    // );
+    // ctx.stroke();
+
+    // // bottom edge: right corner
+    // gradient = ctx.createRadialGradient(
+    //     w - r,
+    //     h - r,
+    //     r - this.edge,
+    //     w - r,
+    //     h - r,
+    //     r
+    // );
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrDark);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.arc(
+    //     w - r,
+    //     h - r,
+    //     r - shift,
+    //     radians(0),
+    //     radians(90),
+    //     false
+    // );
+    // ctx.stroke();
+
+    // // bottom edge: straight line
+    // gradient = ctx.createLinearGradient(
+    //     0,
+    //     h - this.edge,
+    //     0,
+    //     h
+    // );
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrDark);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.moveTo(r - shift, h - shift);
+    // ctx.lineTo(w - r + shift, h - shift);
+    // ctx.stroke();
+
+    // // left edge: straight vertical line
+    // gradient = ctx.createLinearGradient(0, 0, this.edge, 0);
+    // gradient.addColorStop(0, this.cachedClrBright);
+    // gradient.addColorStop(1, this.cachedClr);
+    // ctx.strokeStyle = gradient;
+    // ctx.beginPath();
+    // ctx.moveTo(shift, r);
+    // ctx.lineTo(shift, h - r);
+    // ctx.stroke();
+
+    // // right edge: straight vertical line
+    // gradient = ctx.createLinearGradient(w - this.edge, 0, w, 0);
+    // gradient.addColorStop(0, this.cachedClr);
+    // gradient.addColorStop(1, this.cachedClrDark);
+    // ctx.strokeStyle = gradient;
+
+    // if (cslots.length) {
+    //     ctx.beginPath();
+    //     ctx.moveTo(w - shift, r + shift);
+    //     cslots.forEach(slot => {
+    //         y = slot.top() - top;
+    //         ctx.lineTo(w - shift, y);
+    //         ctx.stroke();
+    //         ctx.beginPath();
+    //         ctx.moveTo(w - shift, y + slot.height());
+    //     });
+    // } else {
+    //     ctx.beginPath();
+    //     ctx.moveTo(w - shift, r + shift);
+    // }
+
+    // ctx.lineTo(w - shift, h - r);
+    // ctx.stroke();
+};
+
 ReporterBlockMorph.prototype.drawEdgesDiamond = function (ctx) {
     // add 3D-Effec
     var w = this.width(),
@@ -8516,6 +8484,153 @@ ReporterBlockMorph.prototype.drawEdgesDiamond = function (ctx) {
     ctx.stroke();
 };
 
+ReporterBlockMorph.prototype.drawEdgesObject = function (ctx) {
+    // add 3D-Effec
+    var w = this.width(),
+        h = this.height(),
+        h2 = Math.floor(h / 2),
+        r = this.rounding,
+        shift = this.edge / 2,
+        cslots = this.cSlots(),
+        top = this.top(),
+        y,
+        gradient;
+
+    ctx.lineWidth = this.edge;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // half-tone edges
+    // bottom left corner
+    gradient = ctx.createLinearGradient(
+        -r,
+        0,
+        r,
+        0
+    );
+    gradient.addColorStop(1, this.cachedClr);
+    gradient.addColorStop(0, this.cachedClrBright);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(shift+r, h2);
+    ctx.lineTo(shift, h - shift);
+    ctx.closePath();
+    ctx.stroke();
+
+    // normal gradient edges
+    // top edge: left corner
+    gradient = ctx.createLinearGradient(
+        0,
+        0,
+        r,
+        0
+    );
+    gradient.addColorStop(0, this.cachedClrBright);
+    gradient.addColorStop(1, this.cachedClr);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(shift+r, h2);
+    ctx.lineTo(shift, shift);
+    ctx.closePath();
+    ctx.stroke();
+
+    // top edge: straight line
+    gradient = ctx.createLinearGradient(
+        0,
+        0,
+        0,
+        this.edge
+    );
+    gradient.addColorStop(0, this.cachedClrBright);
+    gradient.addColorStop(1, this.cachedClr);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(shift, shift);
+
+    // right edge
+    if (cslots.length) {
+        // end of top edge
+        ctx.lineTo(w - r - shift, shift);
+        ctx.closePath();
+        ctx.stroke();
+
+        // right vertical edge
+        gradient = ctx.createLinearGradient(w - r - this.edge, 0, w - r, 0);
+        gradient.addColorStop(0, this.cachedClr);
+        gradient.addColorStop(1, this.cachedClrDark);
+
+        ctx.lineWidth = this.edge;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = gradient;
+
+        ctx.beginPath();
+        ctx.moveTo(w - r - shift, this.edge + shift);
+        cslots.forEach(slot => {
+            y = slot.top() - top;
+            ctx.lineTo(w - r - shift, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(w - r - shift, y + slot.height());
+        });
+        ctx.lineTo(w - r - shift, h - shift);
+        ctx.stroke();
+    } else {
+        // end of top edge
+        ctx.lineTo(w - r, shift);
+        ctx.closePath();
+        ctx.stroke();
+
+        // top diagonal slope right
+        gradient = ctx.createLinearGradient(
+            w - r,
+            0,
+            w + r,
+            0
+        );
+        gradient.addColorStop(0, this.cachedClr);
+        gradient.addColorStop(1, this.cachedClrDark);
+        ctx.strokeStyle = gradient;
+        ctx.beginPath();
+        ctx.moveTo(w - shift, h2);
+        ctx.lineTo(w - r, shift);
+        ctx.closePath();
+        ctx.stroke();
+
+        // bottom diagonal slope right
+        gradient = ctx.createLinearGradient(
+            w - r,
+            0,
+            w,
+            0
+        );
+        gradient.addColorStop(0, this.cachedClr);
+        gradient.addColorStop(1, this.cachedClrDark);
+        ctx.strokeStyle = gradient;
+        ctx.beginPath();
+        ctx.moveTo(w - r, h - shift);
+        ctx.lineTo(w - shift, h2);
+        ctx.closePath();
+        ctx.stroke();
+    }
+
+    // bottom edge: straight line
+    gradient = ctx.createLinearGradient(
+        0,
+        h - this.edge,
+        0,
+        h
+    );
+    gradient.addColorStop(0, this.cachedClr);
+    gradient.addColorStop(1, this.cachedClrDark);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(shift, h - shift);
+    ctx.lineTo(w - r - shift, h - shift);
+    ctx.closePath();
+    ctx.stroke();
+};
+
 // RingMorph /////////////////////////////////////////////////////////////
 
 /*
@@ -8640,7 +8755,7 @@ RingMorph.prototype.embed = function (aBlock, inputNames, noVanish) {
         this.selector = 'reifyScript';
         slot = this.parts()[0];
         slot.nestedBlock(aBlock);
-    } else if (aBlock.isPredicate) {
+    } else if (aBlock.shape == "predicate") {
         this.isStatic = true;
         this.setSpec('%rp %ringparms');
         this.selector = 'reifyPredicate';
@@ -8692,18 +8807,12 @@ RingMorph.prototype.vanishForSimilar = function () {
     */
     if ((block.selector === 'reportGetVar' &&
             !contains(this.inputNames(), block.blockSpec)) ||
-        [   // 'reportListItem',
-            'reportAttributeOf',
-            'reportEnvironment'
-        ].includes(block.selector) ||
-        (block instanceof RingMorph) ||
-        [
-            'command',
-            'reporter',
-            'predicate',
-            'hat',
-            'script'
-        ].includes(block.reports)
+        // block.selector === 'reportListItem' ||
+        block.selector === 'reportJSFunction' ||
+        block.selector === 'reportAttributeOf' ||
+        block.selector === 'reportCompiled' ||
+        block.selector === 'reportThisContext' ||
+        (block instanceof RingMorph)
     ) {
         this.parent.replaceInput(this, block);
     }
@@ -8738,10 +8847,6 @@ RingMorph.prototype.isEmptySlot = function () {
         (this.getSlotSpec().indexOf('Ring') > 0);
 };
 
-RingMorph.prototype.matches = function (typestring) {
-    return ['command', 'script', 'any'].includes(typestring);
-};
-
 // RingMorph zebra coloring
 
 RingMorph.prototype.fixBlockColor = function (nearest, isForced) {
@@ -8753,10 +8858,13 @@ RingMorph.prototype.fixBlockColor = function (nearest, isForced) {
 // RingMorph menu
 
 RingMorph.prototype.userMenu = function () {
-    var menu = new MenuMorph(this);
+    var menu,
+        slot = this.inputs()[0];
     if (this.parent instanceof MultiArgMorph &&
         this.parentThatIsA(ScriptsMorph)
     ) {
+        menu = new MenuMorph(this);
+
         if (!this.parent.maxInputs ||
             (this.parent.inputs().length < this.parent.maxInputs)
         ) {
@@ -8773,9 +8881,40 @@ RingMorph.prototype.userMenu = function () {
                 () => this.parent.deleteSlot(this)
             );
         }
-    return menu;
+        return menu;
     }
-    return RingMorph.uber.userMenu.call(this);
+
+    menu = RingMorph.uber.userMenu.call(this);
+    if (this.isTemplate) return menu;
+
+    menu.addLine();
+
+    if (slot instanceof RingReporterSlotMorph && // reporter slot
+        slot.nestedBlock() && // has a block inside it
+        slot.nestedBlock() instanceof ReporterBlockMorph // is a reporter block
+    ) {
+        // reporter - allow converting to a command (with a single report)
+
+        menu.addItem(
+            "as command...",
+            () => {
+                var block = slot.nestedBlock().fullCopy(),
+                    reportBlock = SpriteMorph.prototype.blockForSelector("doReport");
+
+                reportBlock.replaceInput(reportBlock.inputs()[0], block);
+                reportBlock.isDraggable = true;
+                this.parentThatIsA(ScriptsMorph).add(reportBlock);
+
+                reportBlock.ringify();
+                reportBlock.parentThatIsA(RingMorph).pickUp(this.world());
+            },
+            "duplicate a new command ring with a report\n" +
+            "containing this block"
+        );
+    }
+
+    menu.addLine();
+    return menu;
 };
 
 // RingMorph op-sequence analysis
@@ -8828,7 +8967,6 @@ ScriptsMorph.prototype.cleanUpSpacing = 15;
 ScriptsMorph.prototype.isPreferringEmptySlots = true;
 ScriptsMorph.prototype.enableKeyboard = true;
 ScriptsMorph.prototype.enableNestedAutoWrapping = true;
-ScriptsMorph.prototype.enforceTypes = false;
 ScriptsMorph.prototype.feedbackColor = WHITE;
 
 // ScriptsMorph instance creation:
@@ -9072,22 +9210,14 @@ ScriptsMorph.prototype.closestInput = function (reporter, hand) {
                 (child.fullBounds().intersects(fb))
         ),
         blackList = reporter.allInputs(),
-        all = [],
         handPos,
-        target;
+        target,
+        all;
 
+    all = [];
     stacks.forEach(stack =>
-        stack.allBlocks().forEach(block => {
-            if (ScriptsMorph.prototype.enforceTypes || block.enforceTypes) {
-                all = all.concat(block.allBlockInputs().filter(m =>
-                    m.matches && m.matches(reporter.reports)
-                ));
-            } else {
-                all = all.concat(block.allBlockInputs());
-            }
-        })
+        all = all.concat(stack.allInputs())
     );
-
     if (all.length === 0) {return null; }
 
     function touchingVariadicArrowsIfAny(inp, point) {
@@ -9544,9 +9674,7 @@ ScriptsMorph.prototype.recoverLastDrop = function (forRedrop) {
                     }
                 }
             } else if (rec.lastDropTarget.loc === 'top') {
-                if (rec.lastDropTarget.type !== 'slot') {
-                    this.add(rec.lastDropTarget.element);
-                }
+                this.add(rec.lastDropTarget.element);
             } else if (rec.lastDropTarget.loc === 'wrap') {
                 var cslot = detect( // could be cached...
                     rec.lastDroppedBlock.inputs(), // ...although these are
@@ -10070,7 +10198,6 @@ ScriptsMorph.prototype.balloonCodeIdx = function (idx, contents) {
     values, I act as an iconic slot myself:
 
         'list'      - a list symbol
-        'process'   - a gear symbol
         'object'    - a turtle symbol
 */
 
@@ -10148,12 +10275,7 @@ ArgMorph.prototype.justDropped = function () {
 // ArgMorph spec extrapolation (for demo purposes)
 
 ArgMorph.prototype.getSpec = function () {
-    if (this.type === 'list') {
-        return '%l';
-    } else if (this.type === 'process') {
-        return '%p';
-    }
-    return '%s'; // default
+    return this.type === 'list' ? '%l' : '%s'; // default
 };
 
 // ArgMorph menu
@@ -10200,10 +10322,6 @@ ArgMorph.prototype.createIcon = function () {
         this.icon = this.labelPart('$list');
         this.add(this.icon);
         break;
-    case 'process':
-        this.icon = this.labelPart('$process');
-        this.add(this.icon);
-        break;
     case 'object':
         this.icon = this.labelPart('$turtle');
         this.add(this.icon);
@@ -10215,15 +10333,8 @@ ArgMorph.prototype.createIcon = function () {
 
 ArgMorph.prototype.fixLayout = function () {
     if (this.icon) {
-        if (this.type === 'process') {
-            // render a chameleon-colored oval slot around the icon
-            this.bounds.setExtent(this.icon.extent().add(this.edge * 4));
-            this.bounds.setWidth(this.height() * 1.2);
-            this.icon.setCenter(this.center());
-        } else {
-            this.icon.setPosition(this.position());
-            this.bounds.setExtent(this.icon.extent());
-        }
+        this.icon.setPosition(this.position());
+        this.bounds.setExtent(this.icon.extent());
     } else {
         ArgMorph.uber.fixLayout.call(this);
     }
@@ -10241,285 +10352,11 @@ ArgMorph.prototype.render = function (ctx) {
         case 'list':
             this.color = new Color(255, 140, 0); // list color
             break;
-        case 'process':
-            this.drawRoundSlot(ctx);
-            return;
         default:
             return; // don't draw anything except the icon
         }
     }
     ArgMorph.uber.render.call(this, ctx);
-};
-
-ArgMorph.prototype.initSlotColor = function (ctx) {
-    var borderColor;
-
-    // initialize my surface property
-    if (this.cachedNormalColor) { // if flashing
-        borderColor = this.color;
-    } else if (this.parent) {
-        if (this.parent instanceof MultiArgMorph) {
-            borderColor = this.parent.parentThatIsA(BlockMorph)?.color
-                || this.parent.color;
-        } else {
-            borderColor = this.parent.color;
-        }
-    } else {
-        borderColor = new Color(120, 120, 120);
-    }
-
-    // set my fill color, if any
-    this.initSlotFillColor(ctx, borderColor);
-
-    // cache my border colors
-    this.cachedClr = borderColor.toString();
-    this.cachedClrBright = borderColor.lighter(this.contrast)
-        .toString();
-    this.cachedClrDark = borderColor.darker(this.contrast).toString();
-};
-
-ArgMorph.prototype.initSlotFillColor = function (ctx, borderColor) {
-    ctx.fillStyle = this.color.toString();
-    if (!this.cachedNormalColor) { // unless flashing
-        ctx.fillStyle = borderColor.darker().toString();
-    }
-};
-
-ArgMorph.prototype.drawRectSlot = function (ctx) {
-    this.initSlotColor(ctx);
-    ctx.fillRect(
-        this.edge,
-        this.edge,
-        this.width() - this.edge * 2,
-        this.height() - this.edge * 2
-    );
-    if (!MorphicPreferences.isFlat) {
-        this.drawRectBorder(ctx);
-    }
-};
-
-ArgMorph.prototype.drawRoundSlot = function (ctx) {
-    var r = Math.max((this.height() - (this.edge * 2)) / 2, 0);
-    this.initSlotColor(ctx);
-    ctx.beginPath();
-    ctx.arc(
-        r + this.edge,
-        r + this.edge,
-        r,
-        radians(90),
-        radians(-90),
-        false
-    );
-    ctx.arc(
-        this.width() - r - this.edge,
-        r + this.edge,
-        r,
-        radians(-90),
-        radians(90),
-        false
-    );
-    ctx.closePath();
-    ctx.fill();
-    if (!MorphicPreferences.isFlat) {
-        this.drawRoundBorder(ctx);
-    }
-};
-
-ArgMorph.prototype.drawRectBorder = function (ctx) {
-    var shift = this.edge * 0.5,
-        gradient;
-
-    ctx.lineWidth = this.edge;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-
-    if (useBlurredShadows) {
-        ctx.shadowOffsetY = shift;
-        ctx.shadowBlur = this.edge;
-        ctx.shadowColor = this.color.darker(80).toString();
-    }
-
-    gradient = ctx.createLinearGradient(
-        0,
-        0,
-        0,
-        this.edge
-    );
-    gradient.addColorStop(0, this.cachedClr);
-    gradient.addColorStop(1, this.cachedClrDark);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.moveTo(this.edge, shift);
-    ctx.lineTo(this.width() - this.edge - shift, shift);
-    ctx.stroke();
-
-    ctx.shadowOffsetY = 0;
-
-    gradient = ctx.createLinearGradient(
-        0,
-        0,
-        this.edge,
-        0
-    );
-    gradient.addColorStop(0, this.cachedClr);
-    gradient.addColorStop(1, this.cachedClrDark);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.moveTo(shift, this.edge);
-    ctx.lineTo(shift, this.height() - this.edge - shift);
-    ctx.stroke();
-
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.shadowBlur = 0;
-
-    gradient = ctx.createLinearGradient(
-        0,
-        this.height() - this.edge,
-        0,
-        this.height()
-    );
-    gradient.addColorStop(0, this.cachedClrBright);
-    gradient.addColorStop(1, this.cachedClr);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.moveTo(this.edge, this.height() - shift);
-    ctx.lineTo(this.width() - this.edge, this.height() - shift);
-    ctx.stroke();
-
-    gradient = ctx.createLinearGradient(
-        this.width() - this.edge,
-        0,
-        this.width(),
-        0
-    );
-    gradient.addColorStop(0, this.cachedClrBright);
-    gradient.addColorStop(1, this.cachedClr);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.moveTo(this.width() - shift, this.edge);
-    ctx.lineTo(this.width() - shift, this.height() - this.edge);
-    ctx.stroke();
-
-};
-
-ArgMorph.prototype.drawRoundBorder = function (ctx) {
-    var shift = this.edge * 0.5,
-        r = Math.max((this.height() - (this.edge * 2)) / 2, 0),
-        start,
-        end,
-        gradient;
-
-    ctx.lineWidth = this.edge;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-
-    // straight top edge:
-    start = r + this.edge;
-    end = this.width() - r - this.edge;
-    if (end > start) {
-
-        if (useBlurredShadows) {
-            ctx.shadowOffsetX = shift;
-            ctx.shadowOffsetY = shift;
-            ctx.shadowBlur = this.edge;
-            ctx.shadowColor = this.color.darker(80).toString();
-        }
-
-        gradient = ctx.createLinearGradient(
-            0,
-            0,
-            0,
-            this.edge
-        );
-        gradient.addColorStop(0, this.cachedClr);
-        gradient.addColorStop(1, this.cachedClrDark);
-        ctx.strokeStyle = gradient;
-        ctx.beginPath();
-
-        ctx.moveTo(start, shift);
-        ctx.lineTo(end, shift);
-        ctx.stroke();
-
-        ctx.shadowOffsetX = 0;
-        ctx.shadowOffsetY = 0;
-        ctx.shadowBlur = 0;
-    }
-
-    // straight bottom edge:
-    gradient = ctx.createLinearGradient(
-        0,
-        this.height() - this.edge,
-        0,
-        this.height()
-    );
-    gradient.addColorStop(0, this.cachedClrBright);
-    gradient.addColorStop(1, this.cachedClr);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.moveTo(r + this.edge, this.height() - shift);
-    ctx.lineTo(this.width() - r - this.edge, this.height() - shift);
-    ctx.stroke();
-
-    r = Math.max(this.height() / 2, this.edge);
-
-    if (useBlurredShadows) {
-        ctx.shadowOffsetX = shift;
-        ctx.shadowOffsetY = shift;
-        ctx.shadowBlur = this.edge;
-        ctx.shadowColor = this.color.darker(80).toString();
-    }
-
-    // top edge: left corner
-    gradient = ctx.createRadialGradient(
-        r,
-        r,
-        r - this.edge,
-        r,
-        r,
-        r
-    );
-    gradient.addColorStop(1, this.cachedClr);
-    gradient.addColorStop(0, this.cachedClrDark);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(
-        r,
-        r,
-        r - shift,
-        radians(180),
-        radians(270),
-        false
-    );
-
-    ctx.stroke();
-
-    ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = 0;
-    ctx.shadowBlur = 0;
-
-    // bottom edge: right corner
-    gradient = ctx.createRadialGradient(
-        this.width() - r,
-        r,
-        r - this.edge,
-        this.width() - r,
-        r,
-        r
-    );
-    gradient.addColorStop(1, this.cachedClr);
-    gradient.addColorStop(0, this.cachedClrBright);
-    ctx.strokeStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(
-        this.width() - r,
-        r,
-        r - shift,
-        radians(0),
-        radians(90),
-        false
-    );
-    ctx.stroke();
 };
 
 // ArgMorph evaluation
@@ -10530,18 +10367,6 @@ ArgMorph.prototype.evaluate = function () {
 
 ArgMorph.prototype.isEmptySlot = function () {
     return this.type !== null;
-};
-
-ArgMorph.prototype.matches = function (typestring) {
-    var expected = ['any'];
-    if (this.type === 'list') {
-        expected.push('list');
-    } else if (this.type === 'process') {
-        expected.push('process');
-    } else {
-        expected.push('actor');
-    }
-    return expected.includes(typestring);
 };
 
 // ArgMorph op-sequence analysis
@@ -11060,21 +10885,6 @@ RingCommandSlotMorph.prototype.getSpec = function () {
     return '%rc';
 };
 
-RingCommandSlotMorph.prototype.attachTargets = function () {
-    var answer;
-    if (this.nestedBlock() instanceof HatBlockMorph) {
-        return [];
-    }
-    answer = RingCommandSlotMorph.uber.attachTargets.call(this);
-    answer.push({
-        point: this.slotAttachPoint(),
-        element: this,
-        loc: 'top',
-        type: 'slot'
-    });
-    return answer;
-};
-
 // RingCommandSlotMorph drawing:
 
 RingCommandSlotMorph.prototype.render = function (ctx) {
@@ -11257,67 +11067,6 @@ CSlotMorph.prototype.elementsAtLOC = function (definitions) {
         }
     });
     return elementLOC;
-};
-
-// CSlotMorph dynamic contents:
-
-CSlotMorph.prototype.dynamicContents = function () {
-    if (this.isUnevaluated) {return; }
-    var block = this.parentThatIsA(BlockMorph),
-        rcvr = block.scriptTarget(),
-        def = block.isGlobal ? block.definition
-            : rcvr.getMethod(block.blockSpec),
-        names = def.inputNames(),
-        inputName = names[block.inputs().indexOf(this.parent)], // multi-slot
-        script = detect(def.scripts, each =>
-            each.selector === 'receiveSlotEvent' &&
-                each.inputs()[0].evaluate() === inputName &&
-                each.inputs()[1].evaluateOption() === 'expand'),
-        stage = rcvr.parentThatIsA(StageMorph),
-        isTxtOrNum = dta => isString(dta) ||
-            (dta instanceof Array && isString(dta[0])) ||
-            parseFloat(dta) === +dta,
-        vars, fill;
-
-    fill = (result = new List()) => {
-        if (this instanceof BooleanSlotMorph &&
-            [true, false, null].includes(result)
-        ) {
-            this.setContents(result);
-        } else if (this instanceof ColorSlotMorph && result instanceof Color) {
-            this.setContents(result);
-        } else if (this instanceof CSlotMorph && result instanceof Context) {
-            if (result.expression instanceof CommandBlockMorph &&
-                !(result.expression instanceof HatBlockMorph)
-            ) {
-                this.nestedBlock(result.expression.fullCopy());
-            }
-        } else if (isTxtOrNum(result)) {
-            this.setContents(isString(result) && result.startsWith('$_') ?
-                [result.slice(2)] : result);
-        }
-    };
-
-    if (!script) {return; }
-
-    // fully evaluate the block's inputs, including embedded reporters, if any
-    vars = new InputList(block, names);
-
-    // evaluate the script that reports the dynamic content
-    stage.threads.startProcess(
-        script,
-        rcvr,
-        null, // threadsafe
-        null, // export result
-        fill, // callback
-        null, // clicked
-        true, // right away
-        null, // atomic
-        vars,
-        null,
-        null,
-        true // silent variable reference - dynamic user-scripted widgets
-    );
 };
 
 // CSlotMorph layout:
@@ -11716,17 +11465,11 @@ CSlotMorph.prototype.drawBottomEdge = function (ctx) {
     isReadOnly                - governs whether I am editable or not
     isNumeric                 - governs my outer shape (round or rect)
 
-    there is also - for use inside variadic input groups
-    
-    isBasic                   - prevents readonly and dropdowns
-
     my block specs are:
 
     %s        - string input, rectangular
     %n        - numerical input, semi-circular vertical edges
     %anyUE    - any unevaluated
-    %basic    - any basic (immune to readonly and dropdown menus)
-    %basic#   - numerical basic (immune to readonly and dropdown menus)
 
     evaluate() returns my displayed string, cast to float if I'm numerical
 
@@ -11760,8 +11503,8 @@ InputSlotMorph.prototype.init = function (
             BLACK,
             true
         );
-    this.fontSizeFactor = 1;
-    contents.fontSize = this.fontSize * this.fontSizeFactor;
+
+    contents.fontSize = this.fontSize;
     contents.isShowingBlanks = true;
 
 	this.selectedBlock = null;
@@ -11771,14 +11514,12 @@ InputSlotMorph.prototype.init = function (
     this.choices = choiceDict || null; // object, function or selector
     this.oldContentsExtent = contents.extent();
     this.isNumeric = isNumeric || false;
-    this.isTextual = false;
     this.evaluateAsString = false; // special case for RANDOM NUMBER reporter
     this.isAlphanumeric = false; // temporary override for allowing text
     this.isReadOnly = isReadOnly || false;
     this.minWidth = 0; // can be chaged for text-type inputs ("landscape")
     this.constant = null;
     this.onSetContents = null;
-    this.isBasic = false; // disables readonly and dropdowns
 
     InputSlotMorph.uber.init.call(this, null, true);
     this.color = WHITE;
@@ -11794,12 +11535,10 @@ InputSlotMorph.prototype.init = function (
 
 InputSlotMorph.prototype.getSpec = function () {
     if (this.isUnevaluated) {
-        return this.isNumeric ? '%nUE': '%anyUE';
+        return '%anyUE';
     }
     if (this.isNumeric) {
         return '%n';
-    } else if (this.isTextual) {
-        return '%txt';
     }
     return '%s'; // default
 };
@@ -11816,10 +11555,6 @@ InputSlotMorph.prototype.arrow = function () {
         this.children,
         child => child instanceof ArrowMorph
     );
-};
-
-InputSlotMorph.prototype.readonly = function () {
-    return this.isReadOnly && !this.isBasic;
 };
 
 InputSlotMorph.prototype.setContents = function (data) {
@@ -11868,7 +11603,7 @@ InputSlotMorph.prototype.setContents = function (data) {
     } else if (dta.toString) {
         cnts.text = dta.toString();
     }
-    if (this.readonly() && !MorphicPreferences.isFlat) {
+    if (this.isReadOnly && !MorphicPreferences.isFlat) {
         cnts.shadowOffset = new Point(1, 1); // correct initial dimensions
     }
     cnts.fixLayout();
@@ -11887,12 +11622,6 @@ InputSlotMorph.prototype.setContents = function (data) {
     // run onSetContents if any
     if (this.onSetContents) {
         this[this.onSetContents](data);
-    }
-
-    // suppress shadow-rendering for emoji-slots
-    if (this.fontSizeFactor > 1) { // emoji
-        cnts.shadowColor = null;
-        cnts.shadowOffset = ZERO;
     }
 };
 
@@ -11948,13 +11677,12 @@ InputSlotMorph.prototype.menuFromDict = function (
             this.userSetContents,
             null,
             this,
-            this.fontSize * this.fontSizeFactor
+            this.fontSize
         );
 
 	function update(num) {
     	myself.setContents(num);
         myself.reactToSliderEdit();
-        myself.reactToEdit();
         if (trgt && !block.isTemplate) {
             trgt.recordUserEdit(
                 'scripts',
@@ -12007,18 +11735,6 @@ InputSlotMorph.prototype.menuFromDict = function (
                 );
             } else if (key.indexOf('§_dir') === 0) {
 			    dial = new DialMorph();
-    			dial.rootForGrab = function () {return this; };
-    			dial.target = this;
-       			dial.action = update;
-       			dial.fillColor = this.parent.color;
-          		dial.setRadius(this.fontSize * 3);
-				dial.setValue(+this.evaluate(), false, true);
-       			menu.addLine();
-			    menu.items.push(dial);
-            	menu.addLine();
-            } else if (key.indexOf('§_angle') === 0) {
-			    dial = new DialMorph();
-                dial.bearings = 'math';
     			dial.rootForGrab = function () {return this; };
     			dial.target = this;
        			dial.action = update;
@@ -12104,22 +11820,14 @@ InputSlotMorph.prototype.dynamicMenu = function (searching, enableKeyboard) {
         def = block.isGlobal ? block.definition
             : rcvr.getMethod(block.blockSpec),
         names = def.inputNames(),
-        inputName = names[block.inputs().indexOf(
-            this.parent instanceof MultiArgMorph ? this.parent : this
-        )],
+        inputName = names[block.inputs().indexOf(this)],
         script = detect(def.scripts, each =>
             each.selector === 'receiveSlotEvent' &&
                 each.inputs()[0].evaluate() === inputName &&
                 each.inputs()[1].evaluateOption() === 'menu'),
         stage = rcvr.parentThatIsA(StageMorph),
         isTxtOrNum = dta => isString(dta) || parseFloat(dta) === +dta,
-        vars, show, select, translate, format;
-
-    select = dta => (isString(dta) && dta.startsWith('$_')) ?
-        [dta.slice(2)] : dta;
-
-    translate = dta => (isString(dta) && dta.startsWith('$_')) ?
-        localize(dta.slice(2)) : dta;
+        vars, show, format;
 
     format = list => {
         var dict = {};
@@ -12133,33 +11841,20 @@ InputSlotMorph.prototype.dynamicMenu = function (searching, enableKeyboard) {
                 val = item.at(2);
                 if (isTxtOrNum(key)) {
                     if (val instanceof List) {
-                        dict[translate(key)] = format(val);
+                        dict[key] = format(val);
                     } else if (isTxtOrNum(val)) {
-                        dict[translate(key)] = select(val);
+                        dict[key] = val;
                     }
                 }
             } else if (isTxtOrNum(item)) {
-                dict[translate(item)] = select(item);
+                dict[item] = item;
             }
         });
         return dict;
     };
 
     show = (result = new List()) => {
-        var first = result.at(1),
-            src, subslotIdx, menuIdx, menu;
-
-        if (this.parent instanceof MultiArgMorph &&
-            first instanceof List &&
-            first.isEmpty()
-        ) {
-            subslotIdx = this.parent.inputs().indexOf(this);
-            menuIdx = (subslotIdx % (result.length() - 1)) + 2;
-            src = result.at(menuIdx);
-        } else {
-            src = result;
-        }
-        menu = this.menuFromDict(format(src), null, enableKeyboard);
+        var menu = this.menuFromDict(format(result), null, enableKeyboard);
         if (!menu) { // has already happened
             return;
         }
@@ -12186,15 +11881,9 @@ InputSlotMorph.prototype.dynamicMenu = function (searching, enableKeyboard) {
         null, // clicked
         true, // right away
         null, // atomic
-        vars,
-        null,
-        null,
-        true // silent variable reference - dynamic user-scripted widgets
+        vars
     );
 };
-
-InputSlotMorph.prototype.dynamicContents =
-    CSlotMorph.prototype.dynamicContents;
 
 InputSlotMorph.prototype.menuSelectorsMenu = function () {
     var blockEditor = this.parentThatIsA(BlockEditorMorph),
@@ -12215,8 +11904,8 @@ InputSlotMorph.prototype.inputSlotsMenu = function () {
     if (blockEditor) {
         blockEditor.prototypeSlots().forEach((value, key) => {
             let info = SyntaxElementMorph.prototype.labelParts[value[0]];
-            if (value[0].startsWith('%mult') || value[0].startsWith('%group') ||
-                (info && ['input', 'boolean', 'template'].includes(info.type))
+            if (value[0].startsWith('%mult') ||
+                (info && ['input', 'boolean'].includes(info.type))
             ) {
                 dict[key] = key;
             }
@@ -12540,7 +12229,6 @@ InputSlotMorph.prototype.objectsMenuWithSelf = function (searching) {
 };
 
 InputSlotMorph.prototype.surfacesMenu = function (searching) {
-    // currently unused - drawing on the stage draws on the pen trails layer
     var obj = this.objectsMenu(),
         dict = {
             'pen trails' : ['pen trails']
@@ -12636,7 +12324,6 @@ InputSlotMorph.prototype.typesMenu = function () {
     dict.reporter = ['reporter'];
     dict.predicate = ['predicate'];
     dict.hat = ['hat'];
-    dict.process = ['process'];
     dict['~'] = null;
     // the following entries are collective types and thus not unique:
     if (SpriteMorph.prototype.enableFirstClass) {
@@ -12668,7 +12355,6 @@ InputSlotMorph.prototype.gettablesMenu = function () {
     }
     dict.name = ['name'];
     dict.scripts = ['scripts'];
-    dict.processes = ['processes'];
     dict.solutions = ['solutions'];
     dict.costume = ['costume'];
     dict.costumes = ['costumes'];
@@ -12872,10 +12558,7 @@ InputSlotMorph.prototype.pianoKeyboardMenu = function (searching) {
         instrument = block.scriptTarget().instrument;
     }
     menu = new PianoMenuMorph(
-        (value) => {
-            this.setContents(value);
-            this.reactToEdit();
-        },
+        this.setContents,
         this,
         this.fontSize,
         instrument
@@ -12884,17 +12567,12 @@ InputSlotMorph.prototype.pianoKeyboardMenu = function (searching) {
         this.right() - (menu.width() / 2),
         this.bottom()
     ));
-    menu.selectKey(Math.min(Math.max(+this.evaluate() || 0, 0), 143));
+    menu.selectKey(Math.min(Math.max(+this.evaluate(), 0), 143));
 };
 
 InputSlotMorph.prototype.directionDialMenu = function (searching) {
     if (searching) {return {}; }
     return {'§_dir': null};
-};
-
-InputSlotMorph.prototype.angleDialMenu = function (searching) {
-    if (searching) {return {}; }
-    return {'§_angle': null};
 };
 
 InputSlotMorph.prototype.audioMenu = function (searching) {
@@ -12946,7 +12624,6 @@ InputSlotMorph.prototype.setChoices = function (dict, readonly) {
     // externally specify choices and read-only status,
     // used for custom blocks
     var cnts = this.contents();
-    if (this.isBasic) {return; }
     this.choices = dict;
     this.isReadOnly = readonly || false;
     if (this.parent instanceof BlockMorph) {
@@ -12969,8 +12646,8 @@ InputSlotMorph.prototype.fixLayout = function () {
         tp = this.topBlock();
 
     contents.isNumeric = this.isNumeric && !this.isAlphanumeric;
-    contents.isEditable = !this.readonly();
-    if (this.readonly()) {
+    contents.isEditable = (!this.isReadOnly);
+    if (this.isReadOnly) {
         contents.disableSelecting();
         contents.color = WHITE;
     } else {
@@ -13039,7 +12716,7 @@ InputSlotMorph.prototype.fixLayout = function () {
     if (arrow.isVisible) {
         arrow.setPosition(new Point(
             this.right() - arrowWidth - this.edge,
-            this.top() + this.height() / 2 - arrowWidth * 0.65
+            contents.top() - arrowWidth / 8
         ));
     }
 
@@ -13250,15 +12927,6 @@ InputSlotMorph.prototype.isEmptySlot = function () {
     return this.contents().text === '' && !this.selectedBlock && !this.symbol;
 };
 
-InputSlotMorph.prototype.matches = function (typestring) {
-    if (this.isNumeric) {
-        return ['number', 'any'].includes(typestring);
-    } else if (this.isTextual) {
-        return ['text', 'number', 'any'].includes(typestring);
-    }
-    return true;
-};
-
 // InputSlotMorph single-stepping:
 
 InputSlotMorph.prototype.flash = function (aColor) {
@@ -13283,10 +12951,61 @@ InputSlotMorph.prototype.unflash = function () {
 // InputSlotMorph drawing:
 
 InputSlotMorph.prototype.render = function (ctx) {
-    if (!this.isNumeric) {
-        this.drawRectSlot(ctx);
+    var borderColor, r;
+
+    // initialize my surface property
+    if (this.cachedNormalColor) { // if flashing
+        borderColor = this.color;
+    } else if (this.parent) {
+        borderColor = this.parent.color;
     } else {
-        this.drawRoundSlot(ctx);
+        borderColor = new Color(120, 120, 120);
+    }
+    ctx.fillStyle = this.color.toString();
+    if (this.isReadOnly && !this.cachedNormalColor) { // unless flashing
+        ctx.fillStyle = borderColor.darker().toString();
+    }
+
+    // cache my border colors
+    this.cachedClr = borderColor.toString();
+    this.cachedClrBright = borderColor.lighter(this.contrast)
+        .toString();
+    this.cachedClrDark = borderColor.darker(this.contrast).toString();
+
+    if (!this.isNumeric) {
+        ctx.fillRect(
+            this.edge,
+            this.edge,
+            this.width() - this.edge * 2,
+            this.height() - this.edge * 2
+        );
+        if (!MorphicPreferences.isFlat) {
+            this.drawRectBorder(ctx);
+        }
+    } else {
+        r = Math.max((this.height() - (this.edge * 2)) / 2, 0);
+        ctx.beginPath();
+        ctx.arc(
+            r + this.edge,
+            r + this.edge,
+            r,
+            radians(90),
+            radians(-90),
+            false
+        );
+        ctx.arc(
+            this.width() - r - this.edge,
+            r + this.edge,
+            r,
+            radians(-90),
+            radians(90),
+            false
+        );
+        ctx.closePath();
+        ctx.fill();
+        if (!MorphicPreferences.isFlat) {
+            this.drawRoundBorder(ctx);
+        }
     }
 
 	// draw my "wish" block, if any
@@ -13299,11 +13018,201 @@ InputSlotMorph.prototype.render = function (ctx) {
  	}
 };
 
-InputSlotMorph.prototype.initSlotFillColor = function (ctx, borderColor) {
-    ctx.fillStyle = this.color.toString();
-    if (this.isReadOnly && !this.cachedNormalColor) {
-        ctx.fillStyle = borderColor.darker().toString();
+InputSlotMorph.prototype.drawRectBorder = function (ctx) {
+    var shift = this.edge * 0.5,
+        gradient;
+
+    ctx.lineWidth = this.edge;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    if (useBlurredShadows) {
+        ctx.shadowOffsetY = shift;
+        ctx.shadowBlur = this.edge;
+        ctx.shadowColor = this.color.darker(80).toString();
     }
+
+    gradient = ctx.createLinearGradient(
+        0,
+        0,
+        0,
+        this.edge
+    );
+    gradient.addColorStop(0, this.cachedClr);
+    gradient.addColorStop(1, this.cachedClrDark);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(this.edge, shift);
+    ctx.lineTo(this.width() - this.edge - shift, shift);
+    ctx.stroke();
+
+    ctx.shadowOffsetY = 0;
+
+    gradient = ctx.createLinearGradient(
+        0,
+        0,
+        this.edge,
+        0
+    );
+    gradient.addColorStop(0, this.cachedClr);
+    gradient.addColorStop(1, this.cachedClrDark);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(shift, this.edge);
+    ctx.lineTo(shift, this.height() - this.edge - shift);
+    ctx.stroke();
+
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.shadowBlur = 0;
+
+    gradient = ctx.createLinearGradient(
+        0,
+        this.height() - this.edge,
+        0,
+        this.height()
+    );
+    gradient.addColorStop(0, this.cachedClrBright);
+    gradient.addColorStop(1, this.cachedClr);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(this.edge, this.height() - shift);
+    ctx.lineTo(this.width() - this.edge, this.height() - shift);
+    ctx.stroke();
+
+    gradient = ctx.createLinearGradient(
+        this.width() - this.edge,
+        0,
+        this.width(),
+        0
+    );
+    gradient.addColorStop(0, this.cachedClrBright);
+    gradient.addColorStop(1, this.cachedClr);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(this.width() - shift, this.edge);
+    ctx.lineTo(this.width() - shift, this.height() - this.edge);
+    ctx.stroke();
+
+};
+
+InputSlotMorph.prototype.drawRoundBorder = function (ctx) {
+    var shift = this.edge * 0.5,
+        r = Math.max((this.height() - (this.edge * 2)) / 2, 0),
+        start,
+        end,
+        gradient;
+
+    ctx.lineWidth = this.edge;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+
+    // straight top edge:
+    start = r + this.edge;
+    end = this.width() - r - this.edge;
+    if (end > start) {
+
+        if (useBlurredShadows) {
+            ctx.shadowOffsetX = shift;
+            ctx.shadowOffsetY = shift;
+            ctx.shadowBlur = this.edge;
+            ctx.shadowColor = this.color.darker(80).toString();
+        }
+
+        gradient = ctx.createLinearGradient(
+            0,
+            0,
+            0,
+            this.edge
+        );
+        gradient.addColorStop(0, this.cachedClr);
+        gradient.addColorStop(1, this.cachedClrDark);
+        ctx.strokeStyle = gradient;
+        ctx.beginPath();
+
+        ctx.moveTo(start, shift);
+        ctx.lineTo(end, shift);
+        ctx.stroke();
+
+        ctx.shadowOffsetX = 0;
+        ctx.shadowOffsetY = 0;
+        ctx.shadowBlur = 0;
+    }
+
+    // straight bottom edge:
+    gradient = ctx.createLinearGradient(
+        0,
+        this.height() - this.edge,
+        0,
+        this.height()
+    );
+    gradient.addColorStop(0, this.cachedClrBright);
+    gradient.addColorStop(1, this.cachedClr);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.moveTo(r + this.edge, this.height() - shift);
+    ctx.lineTo(this.width() - r - this.edge, this.height() - shift);
+    ctx.stroke();
+
+    r = Math.max(this.height() / 2, this.edge);
+
+    if (useBlurredShadows) {
+        ctx.shadowOffsetX = shift;
+        ctx.shadowOffsetY = shift;
+        ctx.shadowBlur = this.edge;
+        ctx.shadowColor = this.color.darker(80).toString();
+    }
+
+    // top edge: left corner
+    gradient = ctx.createRadialGradient(
+        r,
+        r,
+        r - this.edge,
+        r,
+        r,
+        r
+    );
+    gradient.addColorStop(1, this.cachedClr);
+    gradient.addColorStop(0, this.cachedClrDark);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(
+        r,
+        r,
+        r - shift,
+        radians(180),
+        radians(270),
+        false
+    );
+
+    ctx.stroke();
+
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.shadowBlur = 0;
+
+    // bottom edge: right corner
+    gradient = ctx.createRadialGradient(
+        this.width() - r,
+        r,
+        r - this.edge,
+        this.width() - r,
+        r,
+        r
+    );
+    gradient.addColorStop(1, this.cachedClr);
+    gradient.addColorStop(0, this.cachedClrBright);
+    ctx.strokeStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(
+        this.width() - r,
+        r,
+        r - shift,
+        radians(0),
+        radians(90),
+        false
+    );
+    ctx.stroke();
 };
 
 // InputSlotStringMorph ///////////////////////////////////////////////
@@ -13439,7 +13348,6 @@ TemplateSlotMorph.prototype.init = function (name) {
     }
     template.setSpec(this.labelString);
     template.selector = 'reportGetVar';
-    template.reports = 'any';
     TemplateSlotMorph.uber.init.call(this);
     this.add(template);
     this.fixLayout();
@@ -13566,107 +13474,6 @@ TemplateSlotMorph.prototype.unflash = function () {
     this.template().unflash();
 };
 
-// TemplateSlotMorph dynamic, user-scriptable contents
-
-TemplateSlotMorph.prototype.dynamicContents =
-    InputSlotMorph.prototype.dynamicContents;
-
-TemplateSlotMorph.prototype.dynamicMenu = function () {
-    var tmp = this.template(),
-        block = this.parentThatIsA(BlockMorph),
-        rcvr = block.scriptTarget(),
-        def = block.isGlobal ? block.definition
-            : rcvr.getMethod(block.blockSpec),
-        names = def.inputNames(),
-        inputName = names[block.inputs().indexOf(
-            this.parent instanceof MultiArgMorph ? this.parent : this
-        )],
-        script = detect(def.scripts, each =>
-            each.selector === 'receiveSlotEvent' &&
-                each.inputs()[0].evaluate() === inputName &&
-                each.inputs()[1].evaluateOption() === 'menu'),
-        stage = rcvr.parentThatIsA(StageMorph),
-        isTxtOrNum = dta => isString(dta) || parseFloat(dta) === +dta,
-        vars, ask, show, format;
-
-    ask = () =>
-    new DialogBoxMorph(
-        tmp,
-        tmp.userSetSpec,
-        tmp
-    ).prompt(
-        "Script variable name",
-        tmp.blockSpec,
-        tmp.world()
-    );
-
-    format = list => {
-        var dict = {};
-        if (!(list instanceof List)) {
-            return dict;
-        }
-        list.map(item => {
-            var key, val;
-            if (item instanceof List && item.length() === 2) {
-                key = item.at(1);
-                val = item.at(2);
-                if (isTxtOrNum(key)) {
-                    if (val instanceof List) {
-                        dict[key.toString()] = format(val);
-                    } else if (isTxtOrNum(val)) {
-                        dict[key.toString()] = val.toString();
-                    }
-                }
-            } else if (isTxtOrNum(item)) {
-                dict[item.toString()] = item.toString();
-            }
-        });
-        return dict;
-    };
-
-    show = (result = new List()) => {
-        var menu = this.menuFromDict(format(result), true); // no empty choice
-        if (!menu) { // has already happened
-            return;
-        }
-        if (menu.items.length > 0) {
-            menu.addLine();
-            menu.addItem('rename...', ask);
-            menu.popup(this.world(), this.bottomLeft());
-        } else {
-            ask();
-        }
-
-    };
-
-    if (!script) {return show(); }
-
-    // fully evaluate the block's inputs, including embedded reporters, if any
-    vars = new InputList(block, names);
-
-    // evaluate the script that makes the menu
-    stage.threads.startProcess(
-        script,
-        rcvr,
-        null, // threadsafe
-        null, // export result
-        show, // callback
-        null, // clicked
-        true, // right away
-        null, // atomic
-        vars,
-        null,
-        null,
-        true // silent variable reference - dynamic user-scripted widgets
-    );
-};
-
-TemplateSlotMorph.prototype.menuFromDict =
-    InputSlotMorph.prototype.menuFromDict;
-
-TemplateSlotMorph.prototype.userSetContents =
-    TemplateSlotMorph.prototype.setContents;
-
 // BooleanSlotMorph ////////////////////////////////////////////////////
 
 /*
@@ -13718,7 +13525,7 @@ BooleanSlotMorph.prototype.getSpec = function () {
 
 BooleanSlotMorph.prototype.isWide = function () {
     return this.isStatic && (
-        !(this.parent instanceof BlockMorph) || this.parent?.isPredicate);
+        !(this.parent instanceof BlockMorph) || this.parent?.shape == "predicate");
 };
 
 // BooleanSlotMorph accessing:
@@ -13729,10 +13536,6 @@ BooleanSlotMorph.prototype.evaluate = function () {
 
 BooleanSlotMorph.prototype.isEmptySlot = function () {
     return this.value === null;
-};
-
-BooleanSlotMorph.prototype.matches = function (typestring) {
-    return ['Boolean', 'any'].includes(typestring);
 };
 
 BooleanSlotMorph.prototype.isBinary = function () {
@@ -13835,11 +13638,6 @@ BooleanSlotMorph.prototype.mouseLeave = function () {
     this.progress = 0;
     this.rerender();
 };
-
-// BooleanSlotMorph dynamic, user-scriptable contents
-
-BooleanSlotMorph.prototype.dynamicContents =
-    InputSlotMorph.prototype.dynamicContents;
 
 // BooleanSlotMorph menu:
 
@@ -14451,7 +14249,10 @@ TextSlotMorph.prototype.init = function (
 // TextSlotMorph accessing:
 
 TextSlotMorph.prototype.getSpec = function () {
-    return '%mlt';
+    if (this.isNumeric) {
+        return '%mlt';
+    }
+    return '%mlt'; // default
 };
 
 TextSlotMorph.prototype.contents = function () {
@@ -14459,10 +14260,6 @@ TextSlotMorph.prototype.contents = function () {
         this.children,
         child => child instanceof TextMorph
     );
-};
-
-TextSlotMorph.prototype.matches = function (typestring) {
-    return ['text', 'number', 'any'].includes(typestring);
 };
 
 // TextSlotMorph events:
@@ -14530,19 +14327,13 @@ ColorSlotMorph.prototype.getUserColor = function () {
         mouseMoveBak = hand.processMouseMove,
         mouseDownBak = hand.processMouseDown,
         mouseUpBak = hand.processMouseUp,
-        cpal = new ColorPaletteMorph(null, new Point(
+        pal = new ColorPaletteMorph(null, new Point(
             this.fontSize * 16,
             this.fontSize * 10
         )),
-        gpal = new GrayPaletteMorph(null, new Point(
-            this.fontSize * 16,
-            this.fontSize
-        )),
         ctx;
-    world.add(cpal);
-    cpal.setPosition(this.bottomLeft().add(new Point(0, this.edge)));
-    world.add(gpal);
-    gpal.setPosition(cpal.bottomLeft().subtract(new Point(0, 1)));
+    world.add(pal);
+    pal.setPosition(this.bottomLeft().add(new Point(0, this.edge)));
 
     // cache the world surface property (its full image)
     // to prevent memory issues from constantly generating
@@ -14565,8 +14356,7 @@ ColorSlotMorph.prototype.getUserColor = function () {
     hand.processMouseDown = nop;
 
     hand.processMouseUp = function () {
-        cpal.destroy();
-        gpal.destroy();
+        pal.destroy();
         hand.processMouseMove = mouseMoveBak;
         hand.processMouseDown = mouseDownBak;
         hand.processMouseUp = mouseUpBak;
@@ -14584,15 +14374,6 @@ ColorSlotMorph.prototype.mouseClickLeft = function () {
 ColorSlotMorph.prototype.evaluate = function () {
     return this.color;
 };
-
-ColorSlotMorph.prototype.matches = function (typestring) {
-    return ['color', 'any'].includes(typestring);
-};
-
-// ColorSlotMorph dynamic, user-scriptable contents
-
-ColorSlotMorph.prototype.dynamicContents =
-    InputSlotMorph.prototype.dynamicContents;
 
 // ColorSlotMorph drawing:
 
@@ -14632,132 +14413,6 @@ ColorSlotMorph.prototype.render = function (ctx) {
 
 ColorSlotMorph.prototype.drawRectBorder =
     InputSlotMorph.prototype.drawRectBorder;
-
-// ADT_SlotMorph //////////////////////////////////////////////////////
-
-/*
-    I am an oval-shaped input slot for a user-defined data structure (ADT).
-    I can display a type-string indicating the kind of data I'm expecting.
-    I am not directly user-editable.
-
-    my block spec is %adt
-
-    evaluate() returns my typestring or "ADT"
-*/
-
-// ADT_SlotMorph  inherits from ArgMorph:
-
-ADT_SlotMorph.prototype = new ArgMorph();
-ADT_SlotMorph.prototype.constructor = ADT_SlotMorph;
-ADT_SlotMorph.uber = ArgMorph.prototype;
-
-// ADT_SlotMorph  instance creation:
-
-function ADT_SlotMorph(typeString) {
-    this.init(typeString);
-}
-
-ADT_SlotMorph.prototype.init = function (typeString) {
-    var contents = new InputSlotStringMorph('');
-    contents.fontSize = this.fontSize;
-    contents.isItalic = true;
-    contents.isShowingBlanks = false;
-    contents.shadowOffset = new Point(1, 1);
-    ADT_SlotMorph.uber.init.call(this);
-    this.type = typeString;
-    this.add(contents);
-    contents.isEditable = false;
-    contents.isDraggable = false;
-    contents.disableSelecting();
-    this.setContents(typeString || 'type');
-    this.fixLayout();
-};
-
-ADT_SlotMorph.prototype.getSpec = function () {
-    return '%adt';
-};
-
-ADT_SlotMorph.prototype.contents = InputSlotMorph.prototype.contents;
-
-ADT_SlotMorph.prototype.setContents = function (typeString = 'type') {
-    var cnts = this.contents(),
-        block = this.parentThatIsA(BlockMorph); // could be inside a multi-arg
-    this.type = typeString;
-    cnts.text = typeString instanceof Array ? localize(typeString[0])
-        : typeString;
-
-    // correct initial dimensions
-    cnts.shadowOffset = MorphicPreferences.isFlat ?
-        new Point(0, 0) : new Point(1, 1);
-    cnts.fixLayout();
-    if (block) {
-        block.fixLabelColor();
-    }
-};
-
-ADT_SlotMorph.prototype.evaluate = function () {
-    return new List();
-};
-
-ADT_SlotMorph.prototype.matches = function (typestring) {
-    return [this.type instanceof Array ? this.type[0]
-        : this.type, 'any'].includes(typestring);
-};
-
-ADT_SlotMorph.prototype.isEmptySlot = function () {
-    return true;
-};
-
-ADT_SlotMorph.prototype.fixLayout = function () {
-    var width, height,
-        contents = this.contents(),
-        tp = this.topBlock();
-
-    height = contents.height() + this.edge * 2;
-    width = contents.width() + height;
-    this.bounds.setExtent(new Point(width, height));
-
-    contents.setPosition(new Point(
-        height * 0.4,
-        this.edge
-    ).add(this.position()));
-
-    if (this.parent && this.parent.fixLayout) {
-        tp.fullChanged();
-        this.parent.fixLayout();
-        tp.fullChanged();
-    }
-};
-
-ADT_SlotMorph.prototype.render = function (ctx) {
-    var r = Math.max((this.height() - (this.edge * 2)) / 2, 0);
-    this.initSlotColor(ctx);
-    ctx.beginPath();
-    ctx.arc(
-        r + this.edge,
-        r + this.edge,
-        r,
-        radians(90),
-        radians(-90),
-        false
-    );
-    ctx.arc(
-        this.width() - r - this.edge,
-        r + this.edge,
-        r,
-        radians(-90),
-        radians(90),
-        false
-    );
-    ctx.closePath();
-    ctx.fill();
-    if (!MorphicPreferences.isFlat) {
-        this.drawRoundBorder(ctx);
-    }
-};
-
-ADT_SlotMorph.prototype.drawRoundBorder =
-    InputSlotMorph.prototype.drawRoundBorder;
 
 // BlockHighlightMorph /////////////////////////////////////////////////
 
@@ -15192,16 +14847,6 @@ MultiArgMorph.prototype.setMaxSlots = function (maxSlots) {
     }
 };
 
-MultiArgMorph.prototype.setChoices = function (dict, readonly) {
-    // externally specify choices and read-only status,
-    // used for custom blocks
-    this.inputs().forEach(subslot => {
-        if (subslot instanceof InputSlotMorph && !subslot.isUnevaluated) {
-            subslot.setChoices(dict, readonly);
-        }
-    });
-};
-
 // MultiArgMorph defaults:
 
 MultiArgMorph.prototype.setContents = function (anArray) {
@@ -15461,7 +15106,7 @@ MultiArgMorph.prototype.addInput = function (contents) {
     var len = this.inputs().length,
         newPart = this.labelPart(this.slotSpecFor(len)),
         value = isNil(contents) ? this.defaultValueFor(len) : contents,
-        i, name, idx, def, rcvr;
+        i, name, idx;
 
     this.addInfix();
     idx = this.children.length - 1;
@@ -15500,26 +15145,6 @@ MultiArgMorph.prototype.addInput = function (contents) {
     this.addPostfix();
     newPart.fixLayout();
     if (this.parent instanceof BlockMorph) {
-        if (this.parent.isCustomBlock) {
-            if (this.parent.isGlobal) {
-                def = this.parent.definition;
-            } else {
-                rcvr = this.parent.scriptTarget(true);
-                if (rcvr) {
-                    def = rcvr.getMethod(this.parent.blockSpec);
-                }
-            }
-            if (def && newPart instanceof InputSlotMorph &&
-                !newPart.isUnevaluated
-            ) {
-                newPart.setChoices.apply(
-                    newPart,
-                    def.inputOptionsOfIdx(
-                        this.parent.inputs().indexOf(this)
-                    )
-                );
-            }
-        }
         this.parent.fixLabelColor();
     }
     this.fixLayout();
@@ -15663,7 +15288,7 @@ MultiArgMorph.prototype.slotSpecFor = function (index) {
 };
 
 MultiArgMorph.prototype.defaultValueFor = function (index) {
-    var dta = this.defaultValueDataFor(this.slotSpec === '%adt' ? 0 : index);
+    var dta = this.defaultValueDataFor(index);
     return this.parentThatIsA(BlockMorph)?.definition?.selector ?
         localize(dta) : dta;
 };
@@ -15688,69 +15313,13 @@ MultiArgMorph.prototype.defaultValueDataFor = function (index) {
     return index ? '' : dflt;
 };
 
-// MultiArgMorph restoring inputs:
-
-MultiArgMorph.prototype.restoreInputsFrom = function (oldInputs) {
-    // try to restore my previous inputs when my spec has been changed
-
-    var newInputs = this.inputs(),
-        len = Math.max(oldInputs.length, newInputs.length),
-        scripts = this.parentThatIsA(ScriptsMorph),
-        old,
-        inp,
-        i;
-
-    function preserve(item) {
-        // keep unused blocks around in the scripting area
-        if (item instanceof CSlotMorph ) {
-            item = item.evaluate();
-        }
-        if (item instanceof BlockMorph && scripts) {
-            scripts.add(item);
-            item.moveBy(new Point(20, 20));
-            item.fixBlockColor();
-        }
-    }
-
-    for (i = 0; i < len; i += 1) {
-        inp = newInputs[i];
-        old = oldInputs[i];
-        if (old instanceof ArgLabelMorph) {
-            old = old.argMorph();
-        }
-        if (old instanceof ReporterBlockMorph && inp &&
-                (!(inp instanceof TemplateSlotMorph))) {
-            this.replaceInput(inp, old.fullCopy());
-        } else if (old instanceof InputSlotMorph &&
-                inp instanceof InputSlotMorph) {
-            if (old.isEmptySlot()) {
-                inp.setContents('');
-            } else {
-                inp.setContents(old.evaluate());
-            }
-        } else if (old instanceof BooleanSlotMorph &&
-                inp instanceof BooleanSlotMorph) {
-            inp.setContents(old.evaluate());
-        } else if (old instanceof TemplateSlotMorph &&
-                inp instanceof TemplateSlotMorph) {
-            inp.setContents(old.evaluate());
-        } else if (old instanceof CSlotMorph &&
-                inp instanceof CSlotMorph) {
-            inp.nestedBlock(old.evaluate());
-        } else {
-            preserve(old);
-        }
-    }
-};
-
 // MultiArgMorph events:
 
 MultiArgMorph.prototype.mouseClickLeft = function (pos) {
     // prevent expansion in the palette
     // (because it can be hard or impossible to collapse again)
     var block = this.parentThatIsA(BlockMorph),
-        sprite = block.scriptTarget(),
-        slot;
+        sprite = block.scriptTarget();
     if (!this.parentThatIsA(ScriptsMorph)) {
         this.escalateEvent('mouseClickLeft', pos);
         return;
@@ -15779,10 +15348,7 @@ MultiArgMorph.prototype.mouseClickLeft = function (pos) {
             }
             for (i = 0; i < repetition; i += 1) {
                 if (rightArrow.isVisible) {
-                    slot = target.addInput();
-                    if (this.parent?.isCustomBlock && slot.dynamicContents) {
-                        slot.dynamicContents();
-                    }
+                    target.addInput();
                 }
             }
             sprite.recordUserEdit(
@@ -15930,10 +15496,6 @@ MultiArgMorph.prototype.evaluate = function () {
 
 MultiArgMorph.prototype.isEmptySlot = function () {
     return this.canBeEmpty ? this.inputs().length === 0 : false;
-};
-
-MultiArgMorph.prototype.matches = function (typestring) {
-    return ['list', 'any'].includes(typestring);
 };
 
 // MultiArgMorph op-sequence analysis
@@ -16087,13 +15649,13 @@ FunctionSlotMorph.uber = ArgMorph.prototype;
 
 // FunctionSlotMorph instance creation:
 
-function FunctionSlotMorph(isPredicate) {
-    this.init(isPredicate);
+function FunctionSlotMorph(shape) {
+    this.init(shape);
 }
 
-FunctionSlotMorph.prototype.init = function (isPredicate) {
+FunctionSlotMorph.prototype.init = function (shape) {
     FunctionSlotMorph.uber.init.call(this);
-    this.isPredicate = isPredicate || false;
+    this.shape = shape || 'reporter';
     this.color = this.rfColor;
 };
 
@@ -16118,7 +15680,7 @@ FunctionSlotMorph.prototype.render = function (ctx) {
         .toString();
     this.cachedClrDark = borderColor.darker(this.contrast).toString();
 
-    if (this.isPredicate) {
+    if (this.shape === 'predicate') {
         this.drawDiamond(ctx);
     } else {
         this.drawRounded(ctx);
@@ -16465,12 +16027,12 @@ ReporterSlotMorph.uber = FunctionSlotMorph.prototype;
 
 // ReporterSlotMorph instance creation:
 
-function ReporterSlotMorph(isPredicate) {
-    this.init(isPredicate);
+function ReporterSlotMorph(shape) {
+    this.init(shape);
 }
 
-ReporterSlotMorph.prototype.init = function (isPredicate) {
-    ReporterSlotMorph.uber.init.call(this, isPredicate, true);
+ReporterSlotMorph.prototype.init = function (shape) {
+    ReporterSlotMorph.uber.init.call(this, shape, true);
     this.add(this.emptySlot());
     this.fixLayout();
 };
@@ -16484,9 +16046,6 @@ ReporterSlotMorph.prototype.emptySlot = function () {
         (this.fontSize + this.edge * 2) * 2 - shrink,
         this.fontSize + this.edge * 2 - shrink
     ));
-    empty.matches = (typestring) =>
-        this.isPredicate ? ['Boolean', 'any'].includes(typestring)
-        : true;
     return empty;
 };
 
@@ -16566,12 +16125,12 @@ RingReporterSlotMorph.prototype.enableCommandDrops = true;
 
 // RingReporterSlotMorph instance creation:
 
-function RingReporterSlotMorph(isPredicate) {
-    this.init(isPredicate);
+function RingReporterSlotMorph(shape) {
+    this.init(shape);
 }
 
-RingReporterSlotMorph.prototype.init = function (isPredicate) {
-    RingReporterSlotMorph.uber.init.call(this, isPredicate, true);
+RingReporterSlotMorph.prototype.init = function (shape) {
+    RingReporterSlotMorph.uber.init.call(this, shape, true);
     this.contrast = RingMorph.prototype.contrast;
 };
 
@@ -16610,7 +16169,7 @@ RingReporterSlotMorph.prototype.attachTargets = function () {
         // don't let commands "kick out" embedded reporters
         return [];
     }
-    return RingCommandSlotMorph.prototype.attachTargets.call(this);
+    return CommandSlotMorph.prototype.attachTargets.call(this);
 };
 
 // RingReporterSlotMorph nesting for commands:
@@ -16654,7 +16213,7 @@ RingReporterSlotMorph.prototype.render = function (ctx) {
 
     // only add 3D-Effect here, rendering of the flat shape happens at the
     // encompassing block level
-    if (this.isPredicate) {
+    if (this.shape === 'predicate') {
         this.drawEdgesDiamond(ctx);
     } else {
         this.drawEdgesOval(ctx);
@@ -16662,7 +16221,7 @@ RingReporterSlotMorph.prototype.render = function (ctx) {
 };
 
 RingReporterSlotMorph.prototype.outlinePath = function (ctx, offset) {
-    if (this.isPredicate) {
+    if (this.shape === 'predicate') {
         this.outlinePathDiamond(ctx, offset);
     } else {
         this.outlinePathOval(ctx, offset);
@@ -17608,14 +17167,11 @@ ScriptFocusMorph.prototype.manifestExpression = function () {
 
 ScriptFocusMorph.prototype.trigger = function () {
     var current = this.element,
-        i, slot;
+        i;
     if (current instanceof MultiArgMorph) {
         for (i = 0; i < current.groupInputs; i += 1) {
             if (current.arrows().children[1].isVisible) {
-                slot = current.addInput();
-                if (current.parent?.isCustomBlock && slot.dynamicContents) {
-                    slot.dynamicContents();
-                }
+                current.addInput();
                 this.fixLayout();
             }
         }
@@ -18255,7 +17811,7 @@ ScriptFocusMorph.prototype.reactToKeyEvent = function (key) {
     h = new HatBlockMorph();
     h.setSpec('When $greenflag pressed');
 
-    b = new ReporterBlockMorph(true);
+    b = new ReporterBlockMorph('predicate');
     b.setSpec('%bool');
 
     c = new CommandBlockMorph();
