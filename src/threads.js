@@ -10426,6 +10426,7 @@ Process.prototype.doPopUp = function (title, content, okButtonName) {
 
     this.popUpContentE.addButton(() => {
         this.popUpContentE.ok = true;
+		this.popUpContentE.destroy();
     }, okButtonName);
 
     this.popUpContentE.labelString = title;
