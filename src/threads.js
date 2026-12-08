@@ -666,6 +666,7 @@ function Process(topBlock, receiver, onComplete, yieldFirst) {
     this.isFirstStep = true;
     this.isAtomic = false;
     this.prompter = null;
+	this.popUpContentE = null;
     this.httpRequest = null;
     this.isPaused = false;
     this.pauseOffset = null;
@@ -10403,6 +10404,31 @@ Process.prototype.reportDigitalReading = function (pin, booleanValue) {
 Process.prototype.dualBlock = function () {
 	alert("Dual block works!");
     return "This block also works as a reporter!";
+};
+
+Process.prototype.doPopUp = function (title, content, okButtonName) {
+	this.popUpContentE = new DialogBoxMorph();
+    this.popUpContentE.ok = false;
+
+	txt = new TextMorph(content);
+    this.popUpContentE.addBody(txt);
+
+    this.popUpContentE.addButton(() => {
+        this.popUpContentE.ok = true;
+    }, okButtonName);
+
+    this.popUpContentE.labelString = title;
+    this.popUpContentE.createLabel();
+
+    this.popUpContentE.fixLayout();
+    this.popUpContentE.popUp(this.homeContext.receiver.world());
+
+    this.pushContext('doYield');
+    this.pushContext();
+};
+
+Process.prototype.reportOkPressed = function () {
+	return this.popUpContentE.ok;
 };
 
 // Context /////////////////////////////////////////////////////////////
