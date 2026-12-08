@@ -10422,9 +10422,6 @@ Process.prototype.doPopUp = function (title, content, okButtonName) {
 
     this.popUpContentE.fixLayout();
     this.popUpContentE.popUp(this.homeContext.receiver.world());
-
-    this.pushContext('doYield');
-    this.pushContext();
 };
 
 Process.prototype.reportOkPressed = function () {
