@@ -4268,7 +4268,7 @@ SpriteMorph.prototype.blockTemplates = function (
             blocks.push(block('doDeleteAttr'));
         }
 
-    } else if (category === 'lists') {
+        blocks.push('=');
         blocks.push(block('reportNewList'));
         blocks.push(block('reportNumbers'));
         blocks.push('-');
@@ -4692,7 +4692,7 @@ SpriteMorph.prototype.freshPalette = function (category) {
                     primitives = this.getPrimitiveTemplates(category),
                     customs = this.customBlockTemplatesForCategory(category),
                     showHeader = showCategories &&
-                        !['other'].includes(category) &&
+                        !['lists', 'other'].includes(category) &&
                         (primitives.some(item =>
                             item instanceof BlockMorph) || customs.length);
 
@@ -4739,6 +4739,7 @@ SpriteMorph.prototype.freshPalette = function (category) {
         blocks.push(...this.customBlockTemplatesForCategory(category));
     }
     if (category === 'variables') {
+        blocks.push(...this.customBlockTemplatesForCategory('lists'));
         blocks.push(...this.customBlockTemplatesForCategory('other'));
     }
 
@@ -4876,6 +4877,7 @@ SpriteMorph.prototype.changeBlockVisibility = function (aBlock, hideIt, quick) {
         doDeclareVariables: 'variables'
     };
     cat = dict[aBlock.selector] || aBlock.category;
+    if (cat === 'lists') {cat = 'variables'; }
     ide.flushBlocksCache(cat);
     ide.refreshPalette();
     this.recordUserEdit(
@@ -12113,8 +12115,7 @@ StageMorph.prototype.blockTemplates = function (
         blocks.push(block('doShowVar'));
         blocks.push(block('doHideVar'));
         blocks.push(block('doDeclareVariables'));
-	}
-	if (category === 'lists') {
+        blocks.push('=');
         blocks.push(block('reportNewList'));
         blocks.push(block('reportNumbers'));
         blocks.push('-');
@@ -12166,8 +12167,7 @@ StageMorph.prototype.blockTemplates = function (
             blocks.push('-');
             blocks.push(block('doShowTable'));
         }
-    }
-	if (category === 'livetest') {
+    } else if (category === 'livetest') {
 		blocks.push(block('dualBlock'));
 	}
 
