@@ -2576,6 +2576,16 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             type: 'command',
             category: 'livetest',
             spec: 'dual block',
+        },
+		doPopUp: {
+            type: 'command',
+            category: 'livetest',
+            spec: 'pop up title %s contents %mlt button name %s',
+        },
+		reportOkPressed: {
+            type: 'predicate',
+            category: 'livetest',
+            spec: 'was ok pressed',
         }
     };
 };
@@ -4322,6 +4332,8 @@ SpriteMorph.prototype.blockTemplates = function (
         }
     } else if (category === 'livetest') {
 		blocks.push(block('dualBlock'));
+		blocks.push(block('doPopUp'));
+		blocks.push(block('reportOkPressed'));
 	}
     return blocks;
 };
@@ -12169,6 +12181,8 @@ StageMorph.prototype.blockTemplates = function (
         }
     } else if (category === 'livetest') {
 		blocks.push(block('dualBlock'));
+		blocks.push(block('doPopUp'));
+		blocks.push(block('reportOkPressed'));
 	}
 
     return blocks;
