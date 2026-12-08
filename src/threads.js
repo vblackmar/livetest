@@ -10411,7 +10411,18 @@ Process.prototype.doPopUp = function (title, content, okButtonName) {
     this.popUpContentE.ok = false;
 
 	txt = new TextMorph(content);
-    this.popUpContentE.addBody(txt);
+    this.popUpContentE.addBody(
+			txt,
+            this.JSPrompter.fontSize,
+            this.JSPrompter.fontStyle,
+            true,
+            false,
+            'center',
+            null,
+            null,
+            MorphicPreferences.isFlat ? null : new Point(1, 1),
+            WHITE
+	);
 
     this.popUpContentE.addButton(() => {
         this.popUpContentE.ok = true;
