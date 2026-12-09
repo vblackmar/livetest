@@ -248,7 +248,7 @@ var renderText = function (aString, canvas, fontSize, offsetX, offsetY, font, co
                 if(fractionParentheses === 0){
                     var jsAllowed = Process.prototype.enableJS
     			    if (!jsAllowed) {
-        		    	throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+        		    	throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy text.');
     			    }
                     parsingFraction = false;
                     var fraction = parseFraction(fractionString);
