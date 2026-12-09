@@ -759,53 +759,10 @@ FancyFraction.parse = function (aString) {
     //   enclosed by brackets and separated by commas
     // Ex: ([(2/3),+,([4,*,45]/123)]/15)
 
-    var proceedJs = false;
-        proceed = false;
+	var jsAllowed = Process.prototype.enableJS
 
-    jsPopUp = new DialogBoxMorph();
-
-    txt = new TextMorph('Fancy fractions uses eval, which allows for XSS explotation!\nAre you sure you want to proceed?\n\nThis can get you hacked and WILL get you hacked.\nConfirm?');
-    jsPopUp.addBody(
-			txt,
-            jsPopUp.fontSize,
-            jsPopUp.fontStyle,
-            true,
-            false,
-            'center',
-            null,
-            null,
-            MorphicPreferences.isFlat ? null : new Point(1, 1),
-            WHITE
-	);
-
-    jsPopUp.addButton(() => {
-		proceed = true;
-        proceedJs = true;
-        jsPopUp.destroy();
-    }, "Yes (DANGEROUS)");
-
-    jsPopUp.addButton(() => {
-		proceed = true;
-        jsPopUp.destroy();
-    }, "No");
-
-    jsPopUp.labelString = 'JS Warning!';
-    jsPopUp.createLabel();
-
-    jsPopUp.fixLayout();
-    jsPopUp.popUp(this.homeContext.receiver.world());
-
-    while (proceed != true) {
-        async function waitForAns() {
-            console.log('Waiting for answer');
-            await new Promise(resolve => setTimeout(resolve, 1000));
-        }
-        waitForAns()
-    }
-
-    if (proceedJs != true) {
-        throw new Error('JS was not allowed.')
-        return;
+    if (!jsAllowed) {
+        throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
     }
 
     return eval(
