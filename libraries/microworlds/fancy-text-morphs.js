@@ -795,7 +795,7 @@ FancyFraction.parse = function (aString) {
     jsPopUp.fixLayout();
     jsPopUp.popUp(this.homeContext.receiver.world());
 
-    while (!proceed) {
+    while (proceed != true) {
         async function waitForAns() {
             console.log('Waiting for answer');
             await new Promise(resolve => setTimeout(resolve, 1000));
@@ -803,7 +803,7 @@ FancyFraction.parse = function (aString) {
         waitForAns()
     }
 
-    if (!proceedJs) {
+    if (proceedJs != true) {
         throw new Error('JS was not allowed.')
         return;
     }
