@@ -246,6 +246,10 @@ var renderText = function (aString, canvas, fontSize, offsetX, offsetY, font, co
                     fractionParentheses--;
                 }
                 if(fractionParentheses === 0){
+                    var jsAllowed = Process.prototype.enableJS
+    			    if (!jsAllowed) {
+        		    	throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+    			    }
                     parsingFraction = false;
                     var fraction = parseFraction(fractionString);
 
@@ -319,6 +323,11 @@ var extractFractions = function (aString) {
             }
         }
     });
+
+    var jsAllowed = Process.prototype.enableJS
+    if (!jsAllowed) {
+    	throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy text.');
+    }
 
     var fractions = [];
 
