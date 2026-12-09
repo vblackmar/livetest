@@ -297,7 +297,7 @@ FancyTextMorph.prototype.processLine = function(line, ctx, charCb = () => {}, fr
             if(fractionParentheses === 0){
 				var jsAllowed = Process.prototype.enableJS
     			if (!jsAllowed) {
-        			throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+        			throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy text.');
     			}
                 this.parsingFraction = false;
                 let fraction = FancyFraction.parse(fractionString);
@@ -749,7 +749,7 @@ FancyFraction.extract = function (aString) {
 
 	var jsAllowed = Process.prototype.enableJS
 	if (!jsAllowed) {
-        throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+        throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy text.');
     }
 
     var fractions = [];
