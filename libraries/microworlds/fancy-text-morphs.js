@@ -7,6 +7,7 @@ localize, ScrollFrameMorph, Costume, newCanvas, radians*/
 /*jshint esversion: 11*/
 
 var prefix = 'ftx_';
+    jsPopUp = null;
 
 SnapExtensions.primitives.set(
     prefix+'say(data, size, maxWidth, color)',
@@ -752,10 +753,58 @@ FancyFraction.extract = function (aString) {
 };
 
 FancyFraction.parse = function (aString) {
+    // Warning! Evil eval ahead!
     // * All fractions need to be parenthesized
     // * All non-fractional parts of a numerator or denominator need to be
     //   enclosed by brackets and separated by commas
     // Ex: ([(2/3),+,([4,*,45]/123)]/15)
+
+    var proceedJs = false;
+        proceed = false;
+
+    jsPopUp = new DialogBoxMorph();
+
+    txt = new TextMorph('Fancy fractions uses eval, which allows for XSS explotation!\nAre you sure you want to proceed?\n\nThis can get you hacked and WILL get you hacked.\nConfirm?');
+    jsPopUp.addBody(
+			txt,
+            jsPopUp.fontSize,
+            jsPopUp.fontStyle,
+            true,
+            false,
+            'center',
+            null,
+            null,
+            MorphicPreferences.isFlat ? null : new Point(1, 1),
+            WHITE
+	);
+
+    jsPopUp.addButton(() => {
+        proceedJs = true;
+        jsPopUp.destroy();
+    }, "Yes (DANGEROUS)");
+
+    jsPopUp.addButton(() => {
+        jsPopUp.destroy();
+    }, "No");
+
+    jsPopUp.labelString = 'JS Warning!';
+    jsPopUp.createLabel();
+
+    jsPopUp.fixLayout();
+    jsPopUp.popUp(this.homeContext.receiver.world());
+
+    while !proceed {
+        async function waitForAns() {
+            console.log('Waiting for answer');
+            await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+        waitForAns()
+    }
+
+    if !proceedJs {
+        throw new Error('JS was not allowed.')
+        return;
+    }
 
     return eval(
         aString.replace(
