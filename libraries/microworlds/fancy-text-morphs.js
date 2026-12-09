@@ -779,11 +779,13 @@ FancyFraction.parse = function (aString) {
 	);
 
     jsPopUp.addButton(() => {
+		proceed = true;
         proceedJs = true;
         jsPopUp.destroy();
     }, "Yes (DANGEROUS)");
 
     jsPopUp.addButton(() => {
+		proceed = true;
         jsPopUp.destroy();
     }, "No");
 
