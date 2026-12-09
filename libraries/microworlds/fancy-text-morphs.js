@@ -295,6 +295,10 @@ FancyTextMorph.prototype.processLine = function(line, ctx, charCb = () => {}, fr
                 fractionParentheses--;
             }
             if(fractionParentheses === 0){
+				var jsAllowed = Process.prototype.enableJS
+    			if (!jsAllowed) {
+        			throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+    			}
                 this.parsingFraction = false;
                 let fraction = FancyFraction.parse(fractionString);
                 processFrac(fraction);
@@ -743,6 +747,11 @@ FancyFraction.extract = function (aString) {
         }
     });
 
+	var jsAllowed = Process.prototype.enableJS
+	if (!jsAllowed) {
+        throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
+    }
+
     var fractions = [];
 
     fractionStrings.forEach(fractionString => {
@@ -758,12 +767,6 @@ FancyFraction.parse = function (aString) {
     // * All non-fractional parts of a numerator or denominator need to be
     //   enclosed by brackets and separated by commas
     // Ex: ([(2/3),+,([4,*,45]/123)]/15)
-
-	var jsAllowed = Process.prototype.enableJS
-
-    if (!jsAllowed) {
-        throw new Error('JavaScript extensions for Snap!\nare turned off.\nPlease enable them to use\nfancy fractions.');
-    }
 
     return eval(
         aString.replace(
