@@ -2586,7 +2586,12 @@ SpriteMorph.prototype.primitiveBlocks = function () {
             type: 'predicate',
             category: 'livetest',
             spec: 'was ok pressed',
-        }
+        },
+		addCostumeFromUrl: {
+			type: 'command',
+			category: 'livetest',
+			spec: 'add costume named %s from url %s
+		}
     };
 };
 
@@ -3520,6 +3525,21 @@ SpriteMorph.prototype.getImage = function () {
     return this.cachedImage;
 };
 
+SpriteMorph.prototype.addCostumeFromUrl(name, url) {
+        var img = new Image;
+        img.crossOrigin = "anonymous";
+        img.src = url;
+
+        img.addEventListener("load", () => {
+        	let canvas = newCanvas(new Point(img.width, img.height));
+        	let ctx = canvas.getContext('2d');
+        	ctx.drawImage(img, 0, 0);
+        	let costume = new Costume(canvas, name);
+        	this.addCostume(costume);
+		});
+    );
+};
+
 SpriteMorph.prototype.fixLayout = function () {
     // determine my extent and the extent designated for my cached image
     var currentCenter,
@@ -4334,6 +4354,7 @@ SpriteMorph.prototype.blockTemplates = function (
 		blocks.push(block('dualBlock'));
 		blocks.push(block('doPopUp'));
 		blocks.push(block('reportOkPressed'));
+		blocks.push(block('addCostumeFromUrl'));
 	}
     return blocks;
 };
