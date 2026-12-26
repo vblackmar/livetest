@@ -3526,18 +3526,17 @@ SpriteMorph.prototype.getImage = function () {
 };
 
 SpriteMorph.prototype.addCostumeFromUrl(name, url) = function () {
-        var img = new Image;
-        img.crossOrigin = "anonymous";
-        img.src = url;
+    var img = new Image;
+    img.crossOrigin = "anonymous";
+    img.src = url;
 
-        img.addEventListener("load", () => {
-        	let canvas = newCanvas(new Point(img.width, img.height));
-        	let ctx = canvas.getContext('2d');
-        	ctx.drawImage(img, 0, 0);
-        	let costume = new Costume(canvas, name);
-        	this.addCostume(costume);
-		});
-    );
+    img.addEventListener("load", () => {
+    	let canvas = newCanvas(new Point(img.width, img.height));
+    	let ctx = canvas.getContext('2d');
+    	ctx.drawImage(img, 0, 0);
+    	let costume = new Costume(canvas, name);
+    	this.addCostume(costume);
+	});
 };
 
 SpriteMorph.prototype.fixLayout = function () {
