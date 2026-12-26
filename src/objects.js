@@ -2575,22 +2575,22 @@ SpriteMorph.prototype.primitiveBlocks = function () {
 		dualBlock: {
             type: 'command',
             category: 'livetest',
-            spec: 'dual block',
+            spec: 'dual block'
         },
 		doPopUp: {
             type: 'command',
             category: 'livetest',
-            spec: 'pop up title %s contents %mlt button name %s',
+            spec: 'pop up title %s contents %mlt button name %s'
         },
 		reportOkPressed: {
             type: 'predicate',
             category: 'livetest',
-            spec: 'was ok pressed',
+            spec: 'was ok pressed'
         },
 		addCostumeFromUrl: {
 			type: 'command',
 			category: 'livetest',
-			spec: 'add costume named %s from url %s
+			spec: 'add costume named %s from url %s'
 		}
     };
 };
