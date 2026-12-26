@@ -3525,7 +3525,7 @@ SpriteMorph.prototype.getImage = function () {
     return this.cachedImage;
 };
 
-SpriteMorph.prototype.addCostumeFromUrl(name, url) {
+SpriteMorph.prototype.addCostumeFromUrl(name, url) = function () {
         var img = new Image;
         img.crossOrigin = "anonymous";
         img.src = url;
